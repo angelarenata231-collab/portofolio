@@ -1,0 +1,55 @@
+--- a/templates/index.html
++++ b/templates/index.html
+@@ -51,13 +51,13 @@
+       <div class="hero-person-tag">
+         <div class="hero-person-avatar">
+           <img
+-            src="{{ url_for('static', filename='images/profile-portrait.png') }}"
++            src="{{ profile.profile_image if profile and profile.profile_image else url_for('static', filename='images/profile-portrait.png') }}"
+             alt="Foto Angela Renata Evlyne"
+           />
+         </div>
+         <div class="hero-person-info">
+-          <span class="hero-person-name">ANGELA RENATA EVLYNE</span>
+-          <span class="hero-person-loc">Salatiga, Jawa Tengah, Indonesia</span>
++          <span class="hero-person-name">{{ profile.name if profile and profile.name else 'ANGELA RENATA EVLYNE' }}</span>
++          <span class="hero-person-loc">{{ profile.location if profile and profile.location else 'Salatiga, Jawa Tengah, Indonesia' }}</span>
+         </div>
+       </div>
+     </div>
+@@ -68,7 +68,7 @@
+ 
+       <div class="hero-photo-frame">
+         <img
+-          src="{{ url_for('static', filename='images/profile-portrait.png') }}"
++          src="{{ profile.profile_image if profile and profile.profile_image else url_for('static', filename='images/profile-portrait.png') }}"
+           alt="Foto profil resmi Angela Renata Evlyne"
+         />
+       </div>
+@@ -157,7 +157,7 @@
+           </div>
+           <div class="info-text-group">
+             <span class="info-title">Email Resmi</span>
+-            <span class="info-val">angelarenata231@gmail.com</span>
++            <span class="info-val">{{ profile.email if profile and profile.email else 'angelarenata231@gmail.com' }}</span>
+           </div>
+         </div>
+ 
+@@ -183,7 +183,7 @@
+           </div>
+           <div class="info-text-group">
+             <span class="info-title">Domisili</span>
+-            <span class="info-val">Salatiga, Jawa Tengah, Indonesia</span>
++            <span class="info-val">{{ profile.location if profile and profile.location else 'Salatiga, Jawa Tengah, Indonesia' }}</span>
+           </div>
+         </div>
+ 
+@@ -916,7 +916,7 @@
+ 
+             <div class="direct-link-row">
+               <span class="direct-link-icon">⌖</span>
+-              <span>Salatiga, Jawa Tengah, Indonesia</span>
++              <span>{{ profile.location if profile and profile.location else 'Salatiga, Jawa Tengah, Indonesia' }}</span>
+             </div>
+ 
+             {% if profile and profile.linkedin %}

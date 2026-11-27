@@ -1,0 +1,10 @@
+ANGELA PORTFOLIO ADMIN — VISUAL THEME UPDATE
+
+Pembaruan ini menyelaraskan UI admin dan halaman login dengan tema aktif website utama: dark navy (#080d18), panel biru gelap, aksen biru (#4778f5 / #8caeff), cyan (#6fe4e8), border transparan, efek glass, dan tipografi Inter.
+
+Cara menerapkan: ekstrak isi ZIP langsung ke folder project D:\angelaporto dan izinkan file overlay menimpa file yang sama. ZIP ini hanya berisi file tampilan admin/login; tidak menyentuh database, .env, kode backend, maupun aset Cloudinary.
+
+File yang diperbarui:
+- static/css/admin.css
+- templates/admin/base.html
+- templates/login.html

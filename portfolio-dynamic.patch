@@ -1,0 +1,960 @@
+--- a/templates/index.html
++++ b/templates/index.html
+@@ -19,19 +19,21 @@
+ 
+       <p class="hero-kicker">HELLO, I'M</p>
+ 
++      {% set display_name = profile.name if profile and profile.name else 'Angela Renata Evlyne' %}
++      {% set name_parts = display_name.split(' ', 1) %}
+       <h1 class="hero-title">
+-        ANGELA<br />
+-        <span class="gradient-text">RENATA EVLYNE</span><span class="accent-dot">.</span>
++        {{ name_parts[0] }}<br />
++        <span class="gradient-text">{{ name_parts[1] if name_parts|length > 1 else '' }}</span><span class="accent-dot">.</span>
+       </h1>
+ 
+       <p class="hero-subtitle">
+-        Informatics Engineering Student <span class="dot">·</span> UKSW
++        {{ profile.title if profile and profile.title else 'Informatics Engineering Student' }}
++        <span class="dot">·</span> UKSW
+         <span class="dot">·</span> Aspiring Software Engineer
+       </p>
+ 
+       <p class="hero-desc">
+-        Saya berfokus pada pengembangan solusi perangkat lunak yang fungsional, terstruktur, 
+-        serta menghadirkan performa andal dan pengalaman digital yang berdampak.
++        {{ profile.bio if profile and profile.bio else 'Saya berfokus pada pengembangan solusi perangkat lunak yang fungsional, terstruktur, serta menghadirkan performa andal dan pengalaman digital yang berdampak.' }}
+       </p>
+ 
+       <div class="hero-actions">
+@@ -51,13 +53,13 @@
+       <div class="hero-person-tag">
+         <div class="hero-person-avatar">
+           <img
+-            src="{{ url_for('static', filename='images/profile-portrait.png') }}"
+-            alt="Foto Angela Renata Evlyne"
++            src="{{ profile.profile_image if profile and profile.profile_image else url_for('static', filename='images/profile-portrait.png') }}"
++            alt="Foto {{ display_name }}"
+           />
+         </div>
+         <div class="hero-person-info">
+-          <span class="hero-person-name">ANGELA RENATA EVLYNE</span>
+-          <span class="hero-person-loc">Salatiga, Jawa Tengah, Indonesia</span>
++          <span class="hero-person-name">{{ display_name }}</span>
++          <span class="hero-person-loc">{{ profile.location if profile and profile.location else 'Salatiga, Jawa Tengah, Indonesia' }}</span>
+         </div>
+       </div>
+     </div>
+@@ -68,8 +70,8 @@
+ 
+       <div class="hero-photo-frame">
+         <img
+-          src="{{ url_for('static', filename='images/profile-portrait.png') }}"
+-          alt="Foto profil resmi Angela Renata Evlyne"
++          src="{{ profile.profile_image if profile and profile.profile_image else url_for('static', filename='images/profile-portrait.png') }}"
++          alt="Foto profil {{ display_name }}"
+         />
+       </div>
+ 
+@@ -157,7 +159,7 @@
+           </div>
+           <div class="info-text-group">
+             <span class="info-title">Email Resmi</span>
+-            <span class="info-val">angelarenata231@gmail.com</span>
++            <span class="info-val">{{ profile.email if profile and profile.email else 'angelarenata231@gmail.com' }}</span>
+           </div>
+         </div>
+ 
+@@ -183,7 +185,7 @@
+           </div>
+           <div class="info-text-group">
+             <span class="info-title">Domisili</span>
+-            <span class="info-val">Salatiga, Jawa Tengah, Indonesia</span>
++            <span class="info-val">{{ profile.location if profile and profile.location else 'Salatiga, Jawa Tengah, Indonesia' }}</span>
+           </div>
+         </div>
+ 
+@@ -293,374 +295,100 @@
+         <span>🧠</span> AI & Machine Learning
+       </button>
+       <button class="portfolio-tab-pill" type="button" data-filter="certificates">
+-        <span>♧</span> Sertifikat (4)
++        <span>♧</span> Sertifikat ({{ certificates|length }})
+       </button>
+       <button class="portfolio-tab-pill" type="button" data-filter="awards">
+         <span>♜</span> Penghargaan
+       </button>
+     </div>
+ 
+-    <!-- Projects Grid -->
++    <!-- Projects Grid: data berasal dari database -->
+     <div class="projects-grid">
+-      <!-- Project 01 -->
+-      <article class="project-card reveal-on-scroll" data-category="backend">
+-        <div>
+-          <div class="project-card-header">
+-            <span class="project-idx">01</span>
+-            <span class="project-category-tag">Backend System</span>
+-          </div>
+-          <h3 class="project-title">Sistem Antrean Pendaftaran Seminar</h3>
+-          <p class="project-desc">
+-            Perancangan arsitektur sistem antrean registrasi seminar memanfaatkan Apache Kafka sebagai message broker terdistribusi dan Redis untuk pemrosesan data real-time berkecepatan tinggi.
+-          </p>
+-          <div class="project-stack-wrap">
+-            <span class="stack-tag">Apache Kafka</span>
+-            <span class="stack-tag">Redis</span>
+-            <span class="stack-tag">Python</span>
+-            <span class="stack-tag">SQL</span>
+-          </div>
+-        </div>
+-
+-        <div class="project-card-footer">
+-          <span class="project-date">Juli 2026</span>
+-          <div style="display: flex; gap: 0.75rem; align-items: center;">
+-            <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+-              Detail
+-            </button>
+-            <a
+-              href="https://uksw-workshop-platform-final.672023033.workers.dev/"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="project-link-btn"
+-            >
+-              Live Demo ↗
+-            </a>
+-          </div>
+-        </div>
+-      </article>
+-
+-      <!-- Project 02 -->
+-      <article class="project-card reveal-on-scroll" data-category="web">
+-        <div>
+-          <div class="project-card-header">
+-            <span class="project-idx">02</span>
+-            <span class="project-category-tag">Web Application</span>
+-          </div>
+-          <h3 class="project-title">Website Peminjaman Barang Laboratorium</h3>
+-          <p class="project-desc">
+-            Aplikasi web untuk mengelola transaksi peminjaman, pengembalian alat, inventarisasi data peralatan laboratorium Politeknik ATMI, dan status ketersediaan barang secara otomatis.
+-          </p>
+-          <div class="project-stack-wrap">
+-            <span class="stack-tag">Laravel</span>
+-            <span class="stack-tag">PHP</span>
+-            <span class="stack-tag">MySQL</span>
+-            <span class="stack-tag">Bootstrap</span>
+-          </div>
+-        </div>
+-
+-        <div class="project-card-footer">
+-          <span class="project-date">Juli 2026</span>
+-          <div style="display: flex; gap: 0.75rem; align-items: center;">
+-            <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+-              Detail
+-            </button>
+-            <a
+-              href="https://program-peminjaman-atmi-lvm5.vercel.app/"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="project-link-btn"
+-            >
+-              Live Demo ↗
+-            </a>
+-          </div>
+-        </div>
+-      </article>
+-
+-      <!-- Project 03 -->
+-      <article class="project-card reveal-on-scroll" data-category="android">
+-        <div>
+-          <div class="project-card-header">
+-            <span class="project-idx">03</span>
+-            <span class="project-category-tag">Android Application</span>
+-          </div>
+-          <h3 class="project-title">KOVTAPA – Aplikasi Kasir Android</h3>
+-          <p class="project-desc">
+-            Aplikasi Point of Sale (POS) Android dengan autentikasi multi-role, manajemen katalog produk, keranjang belanja dinamis, pengurangan stok otomatis, dan pembuatan struk digital.
+-          </p>
+-          <div class="project-stack-wrap">
+-            <span class="stack-tag">Kotlin</span>
+-            <span class="stack-tag">Android XML</span>
+-            <span class="stack-tag">SQLite</span>
+-            <span class="stack-tag">RecyclerView</span>
+-          </div>
+-        </div>
+-
+-        <div class="project-card-footer">
+-          <span class="project-date">Juli 2026</span>
+-          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+-            Detail Proyek ↗
+-          </button>
+-        </div>
+-      </article>
+-
+-      <!-- Project 04 -->
+-      <article class="project-card reveal-on-scroll" data-category="machine learning">
+-        <div>
+-          <div class="project-card-header">
+-            <span class="project-idx">04</span>
+-            <span class="project-category-tag">Image Processing</span>
+-          </div>
+-          <h3 class="project-title">Image Enhancement Using Brightness Adjustment & CLAHE</h3>
+-          <p class="project-desc">
+-            Peningkatan kualitas citra digital melalui algoritma penyesuaian kecerahan dan Contrast Limited Adaptive Histogram Equalization (CLAHE) dengan visualisasi perbandingan histogram.
+-          </p>
+-          <div class="project-stack-wrap">
+-            <span class="stack-tag">Python</span>
+-            <span class="stack-tag">OpenCV</span>
+-            <span class="stack-tag">NumPy</span>
+-            <span class="stack-tag">Matplotlib</span>
+-          </div>
+-        </div>
+-
+-        <div class="project-card-footer">
+-          <span class="project-date">Desember 2025</span>
+-          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+-            Detail Proyek ↗
+-          </button>
+-        </div>
+-      </article>
+-
+-      <!-- Project 05 -->
+-      <article class="project-card reveal-on-scroll" data-category="machine learning">
+-        <div>
+-          <div class="project-card-header">
+-            <span class="project-idx">05</span>
+-            <span class="project-category-tag">Machine Learning</span>
+-          </div>
+-          <h3 class="project-title">Breast Cancer Classification Using Machine Learning</h3>
+-          <p class="project-desc">
+-            Klasifikasi tumor jinak dan ganas melalui data preprocessing komprehensif, eksplorasi fitur, dan perbandingan 11 model algoritma. Gradient Boosting Classifier mencapai akurasi 98,8%.
+-          </p>
+-          <div class="project-stack-wrap">
+-            <span class="stack-tag">Python</span>
+-            <span class="stack-tag">Scikit-learn</span>
+-            <span class="stack-tag">XGBoost</span>
+-            <span class="stack-tag">Pandas</span>
+-          </div>
+-        </div>
+-
+-        <div class="project-card-footer">
+-          <span class="project-date">April 2025</span>
+-          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+-            Detail Proyek ↗
+-          </button>
+-        </div>
+-      </article>
+-
+-      <!-- Project 06 -->
+-      <article class="project-card reveal-on-scroll" data-category="machine learning">
+-        <div>
+-          <div class="project-card-header">
+-            <span class="project-idx">06</span>
+-            <span class="project-category-tag">Deep Learning</span>
+-          </div>
+-          <h3 class="project-title">Daily Maximum Temperature Prediction Using LSTM – Larantuka</h3>
+-          <p class="project-desc">
+-            Prediksi suhu maksimum harian menggunakan data historis satelit NASA POWER dengan arsitektur Long Short-Term Memory (LSTM), metrik evaluasi MAE & RMSE, dan recursive forecasting hingga 2031.
+-          </p>
+-          <div class="project-stack-wrap">
+-            <span class="stack-tag">Python</span>
+-            <span class="stack-tag">TensorFlow</span>
+-            <span class="stack-tag">LSTM</span>
+-            <span class="stack-tag">MinMaxScaler</span>
+-          </div>
+-        </div>
+-
+-        <div class="project-card-footer">
+-          <span class="project-date">Februari 2026</span>
+-          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+-            Detail Proyek ↗
+-          </button>
+-        </div>
+-      </article>
+-    </div>
+-
+-    <!-- Certificates Panel (Hidden by default, shown via tabs or direct click) -->
++      {% for project in projects %}
++        {% set project_title = project.title|lower %}
++        {% set category = (project.category or 'Other')|lower %}
++        {% set has_live_link = (project.link and project.link != '#') or ('seminar' in project_title) or ('kafka' in project_title) or ('peminjaman' in project_title) or ('laboratorium' in project_title) %}
++        <article class="project-card reveal-on-scroll" data-category="{{ category|e }}">
++          <div>
++            <div class="project-card-header">
++              <span class="project-idx">{{ '%02d'|format(loop.index) }}</span>
++              <span class="project-category-tag">{{ project.category or 'Project' }}</span>
++            </div>
++            <h3 class="project-title">{{ project.title }}</h3>
++            <p class="project-desc">{{ project.description or project.summary }}</p>
++            {% if project.stack %}
++              <div class="project-stack-wrap">
++                {% for item in project.stack.replace(';', ',').split(',') %}
++                  {% if item.strip() %}<span class="stack-tag">{{ item.strip() }}</span>{% endif %}
++                {% endfor %}
++              </div>
++            {% endif %}
++          </div>
++          <div class="project-card-footer">
++            <span class="project-date">{{ 'Featured Project' if project.featured else 'Portfolio Project' }}</span>
++            <div style="display: flex; gap: 0.75rem; align-items: center;">
++              <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">Detail</button>
++              {% if has_live_link %}
++                <a href="{{ url_for('portfolio.project_detail', project_id=project.id) }}" target="_blank" rel="noopener noreferrer" class="project-link-btn">Live Demo ↗</a>
++              {% endif %}
++            </div>
++          </div>
++        </article>
++      {% else %}
++        <p class="section-lead">Belum ada project yang ditambahkan.</p>
++      {% endfor %}
++    </div>
++
++    <!-- Certificates Panel: data berasal dari database -->
+     <div id="panel-certificates" class="certificates-grid" style="display: none; margin-top: 1rem;">
+-      <!-- Cert 01 -->
+-      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/google-gemini.pdf') }}">
+-        <div class="cert-preview-box">
+-          <img
+-            src="{{ url_for('static', filename='images/certificates/google-gemini.jpg') }}"
+-            alt="Sertifikat Google Gemini"
+-            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+-            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+-            style="display: none;"
+-          />
+-          <div class="cert-placeholder-fallback">
+-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+-            </svg>
+-            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">Google for Education</span>
+-            <span style="font-size: 0.72rem; color: #64748b;">Gemini Certified Student</span>
+-          </div>
+-        </div>
+-        <div class="cert-body">
+-          <div>
+-            <span class="cert-issuer-badge">Google for Education</span>
+-            <h3 class="cert-title">Gemini Certified Student</h3>
+-            <p class="cert-date">April 2026</p>
+-          </div>
+-          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+-            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+-              Preview ↗
+-            </button>
+-            <a
+-              href="{{ url_for('static', filename='images/certificates/google-gemini.pdf') }}"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="cert-action-btn"
+-              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+-              title="Buka Dokumen PDF"
+-            >
+-              PDF ↗
+-            </a>
+-          </div>
+-        </div>
+-      </article>
+-
+-      <!-- Cert 02 -->
+-      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/bnsp-social-media.pdf') }}">
+-        <div class="cert-preview-box">
+-          <img
+-            src="{{ url_for('static', filename='images/certificates/bnsp-social-media.jpg') }}"
+-            alt="Sertifikat BNSP"
+-            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+-            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+-            style="display: none;"
+-          />
+-          <div class="cert-placeholder-fallback">
+-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+-              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+-              <line x1="7" y1="8" x2="17" y2="8"></line>
+-              <line x1="7" y1="12" x2="17" y2="12"></line>
+-              <line x1="7" y1="16" x2="13" y2="16"></line>
+-            </svg>
+-            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">BNSP RI</span>
+-            <span style="font-size: 0.72rem; color: #64748b;">Kompetensi Pemasaran Media Sosial</span>
+-          </div>
+-        </div>
+-        <div class="cert-body">
+-          <div>
+-            <span class="cert-issuer-badge">BNSP Republik Indonesia</span>
+-            <h3 class="cert-title">Sertifikat Kompetensi Pemasaran Media Sosial</h3>
+-            <p class="cert-date">Oktober 2025 – 2028</p>
+-          </div>
+-          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+-            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+-              Preview ↗
+-            </button>
+-            <a
+-              href="{{ url_for('static', filename='images/certificates/bnsp-social-media.pdf') }}"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="cert-action-btn"
+-              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+-              title="Buka Dokumen PDF"
+-            >
+-              PDF ↗
+-            </a>
+-          </div>
+-        </div>
+-      </article>
+-
+-      <!-- Cert 03 -->
+-      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/oracle-database-design.pdf') }}">
+-        <div class="cert-preview-box">
+-          <img
+-            src="{{ url_for('static', filename='images/certificates/oracle-database-design.jpg') }}"
+-            alt="Sertifikat Oracle Database Design"
+-            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+-            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+-            style="display: none;"
+-          />
+-          <div class="cert-placeholder-fallback">
+-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+-            </svg>
+-            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">Oracle Academy</span>
+-            <span style="font-size: 0.72rem; color: #64748b;">Database Design</span>
+-          </div>
+-        </div>
+-        <div class="cert-body">
+-          <div>
+-            <span class="cert-issuer-badge">Oracle Academy</span>
+-            <h3 class="cert-title">Database Design Award of Completion</h3>
+-            <p class="cert-date">Desember 2025</p>
+-          </div>
+-          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+-            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+-              Preview ↗
+-            </button>
+-            <a
+-              href="{{ url_for('static', filename='images/certificates/oracle-database-design.pdf') }}"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="cert-action-btn"
+-              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+-              title="Buka Dokumen PDF"
+-            >
+-              PDF ↗
+-            </a>
+-          </div>
+-        </div>
+-      </article>
+-
+-      <!-- Cert 04 -->
+-      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/oracle-sql.pdf') }}">
+-        <div class="cert-preview-box">
+-          <img
+-            src="{{ url_for('static', filename='images/certificates/oracle-sql.jpg') }}"
+-            alt="Sertifikat Oracle SQL"
+-            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+-            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+-            style="display: none;"
+-          />
+-          <div class="cert-placeholder-fallback">
+-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+-            </svg>
+-            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">Oracle Academy</span>
+-            <span style="font-size: 0.72rem; color: #64748b;">Database Programming with SQL</span>
+-          </div>
+-        </div>
+-        <div class="cert-body">
+-          <div>
+-            <span class="cert-issuer-badge">Oracle Academy</span>
+-            <h3 class="cert-title">Database Programming with SQL</h3>
+-            <p class="cert-date">Desember 2025</p>
+-          </div>
+-          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+-            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+-              Preview ↗
+-            </button>
+-            <a
+-              href="{{ url_for('static', filename='images/certificates/oracle-sql.pdf') }}"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="cert-action-btn"
+-              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+-              title="Buka Dokumen PDF"
+-            >
+-              PDF ↗
+-            </a>
+-          </div>
+-        </div>
+-      </article>
++      {% for cert in certificates %}
++        {% set cert_name = cert.name|lower %}
++        {% set cert_preview = '' %}
++        {% set cert_pdf = '' %}
++        {% if 'gemini' in cert_name %}
++          {% set cert_preview = 'images/certificates/google-gemini.jpg' %}
++          {% set cert_pdf = 'images/certificates/google-gemini.pdf' %}
++        {% elif 'digital marketing' in cert_name or 'sosial media' in cert_name %}
++          {% set cert_preview = 'images/certificates/bnsp-social-media.jpg' %}
++          {% set cert_pdf = 'images/certificates/bnsp-social-media.pdf' %}
++        {% elif 'database design' in cert_name %}
++          {% set cert_preview = 'images/certificates/oracle-database-design.jpg' %}
++          {% set cert_pdf = 'images/certificates/oracle-database-design.pdf' %}
++        {% elif 'database programming' in cert_name or 'programming with sql' in cert_name %}
++          {% set cert_preview = 'images/certificates/oracle-sql.jpg' %}
++          {% set cert_pdf = 'images/certificates/oracle-sql.pdf' %}
++        {% endif %}
++        <article class="cert-card" {% if cert_pdf %}data-pdf="{{ url_for('static', filename=cert_pdf) }}"{% endif %}>
++          <div class="cert-preview-box">
++            {% if cert_preview %}
++              <img src="{{ url_for('static', filename=cert_preview) }}" alt="{{ cert.name }}" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" style="display: none;" />
++            {% endif %}
++            <div class="cert-placeholder-fallback">
++              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
++              <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">{{ cert.issuer or 'Certificate' }}</span>
++              <span style="font-size: 0.72rem; color: #64748b;">{{ cert.year or 'Sertifikat' }}</span>
++            </div>
++          </div>
++          <div class="cert-body">
++            <div>
++              <span class="cert-issuer-badge">{{ cert.issuer or 'Certificate' }}</span>
++              <h3 class="cert-title">{{ cert.name }}</h3>
++              <p class="cert-date">{{ cert.year }}</p>
++              {% if cert.description %}<p class="cert-description">{{ cert.description }}</p>{% endif %}
++            </div>
++            {% if cert_preview %}
++              <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
++                <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">Preview ↗</button>
++                {% if cert_pdf %}
++                  <a href="{{ url_for('static', filename=cert_pdf) }}" target="_blank" rel="noopener noreferrer" class="cert-action-btn" style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;" title="Buka Dokumen PDF">PDF ↗</a>
++                {% endif %}
++              </div>
++            {% endif %}
++          </div>
++        </article>
++      {% else %}
++        <p class="section-lead">Belum ada sertifikat yang ditambahkan.</p>
++      {% endfor %}
+     </div>
+ 
+     <!-- Awards Panel (Hidden by default) -->
+@@ -698,45 +426,33 @@
+       </p>
+     </div>
+ 
+-    <!-- Timeline Asisten Dosen -->
++    <!-- Timeline pengalaman kerja: data berasal dari database -->
+     <div class="experience-timeline">
+-      <div class="timeline-item reveal-on-scroll">
+-        <div class="timeline-dot"></div>
+-        <div class="timeline-card">
+-          <div class="timeline-thumb">
+-            <img
+-              src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218531/portfolio/experience/experience-01.jpg"
+-              alt="Asisten Dosen PTI"
+-            />
+-          </div>
+-          <div class="timeline-info">
+-            <span class="timeline-period">2025</span>
+-            <h3>Asisten Dosen Pengantar Teknologi Informasi</h3>
+-            <p>
+-              Mendampingi proses perkuliahan dan praktikum konsep dasar teknologi informasi, membimbing mahasiswa dalam pemecahan tugas algoritma dan pemrograman dasar, serta berkoordinasi secara aktif dengan dosen pengampu.
+-            </p>
+-          </div>
+-        </div>
+-      </div>
+-
+-      <div class="timeline-item reveal-on-scroll">
+-        <div class="timeline-dot"></div>
+-        <div class="timeline-card">
+-          <div class="timeline-thumb">
+-            <img
+-              src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218533/portfolio/experience/experience-02.jpg"
+-              alt="Asisten Dosen Matematika Diskrit"
+-            />
+-          </div>
+-          <div class="timeline-info">
+-            <span class="timeline-period">2024 – 2025</span>
+-            <h3>Asisten Dosen Matematika Diskrit</h3>
+-            <p>
+-              Membimbing mahasiswa dalam memahami struktur logika matematika, teori graf, kombinatorika, relasi dan fungsi dengan pendekatan komputasi yang terstruktur dan sistematis.
+-            </p>
+-          </div>
+-        </div>
+-      </div>
++      {% for experience in experiences %}
++        <div class="timeline-item reveal-on-scroll">
++          <div class="timeline-dot"></div>
++          <div class="timeline-card">
++            {% set role_lower = experience.role|lower %}
++            {% if 'pengantar teknologi informasi' in role_lower or 'pti' in role_lower or 'matematika diskrit' in role_lower %}
++              <div class="timeline-thumb">
++                {% if 'matematika diskrit' in role_lower %}
++                  <img src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218533/portfolio/experience/experience-02.jpg" alt="{{ experience.role }}" />
++                {% else %}
++                  <img src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218531/portfolio/experience/experience-01.jpg" alt="{{ experience.role }}" />
++                {% endif %}
++              </div>
++            {% endif %}
++            <div class="timeline-info">
++              <span class="timeline-period">{{ experience.period }}</span>
++              <h3>{{ experience.role }}</h3>
++              {% if experience.company %}<p class="timeline-company">{{ experience.company }}</p>{% endif %}
++              {% if experience.description %}<p>{{ experience.description }}</p>{% endif %}
++            </div>
++          </div>
++        </div>
++      {% else %}
++        <p class="section-lead">Belum ada pengalaman yang ditambahkan.</p>
++      {% endfor %}
+     </div>
+ 
+     <!-- ======================================================================
+--- a/routes/portfolio.py
++++ b/routes/portfolio.py
+@@ -1,182 +1,166 @@
+-
+-from io import BytesIO
+-from qrcode.image.svg import SvgPathImage
+-
+-import qrcode
+-
+-from flask import (
+-    Blueprint,
+-    render_template,
+-    redirect,
+-    send_file,
+-)
+-
+-from sqlalchemy import or_
+-
+-from models import Certificate, Experience, Profile, Project, Skill
+-
+-
+-portfolio_bp = Blueprint("portfolio", __name__)
+-
+-
+-# ==============================
+-# HALAMAN UTAMA PORTFOLIO
+-# ==============================
+-
+-@portfolio_bp.route("/")
+-def home():
+-
+-    profile = Profile.query.order_by(
+-        Profile.id.desc()
+-    ).first()
+-
+-    skills = Skill.query.order_by(
+-        Skill.sort_order.asc(),
+-        Skill.id.asc()
+-    ).all()
+-
+-    projects = Project.query.order_by(
+-        Project.featured.desc(),
+-        Project.created_at.desc()
+-    ).all()
+-
+-    experiences = Experience.query.order_by(
+-        Experience.created_at.desc()
+-    ).all()
+-
+-    # FILTER 4 SERTIFIKAT
+-    certificates = Certificate.query.filter(
+-        or_(
+-            Certificate.name.ilike(
+-                "%Oracle Academy Award of Completion - Database Design%"
+-            ),
+-            Certificate.name.ilike(
+-                "%Oracle Academy Award of Completion - Database Programming with SQL%"
+-            ),
+-            Certificate.name.ilike(
+-                "%Sertifikat Kompetensi Digital Marketing Sosial Media%"
+-            ),
+-            Certificate.name.ilike(
+-                "%Google for Education - Gemini Certified Student%"
+-            ),
+-        )
+-    ).order_by(
+-        Certificate.id.asc()
+-    ).all()
+-
+-    return render_template(
+-        "index.html",
+-        profile=profile,
+-        skills=skills,
+-        projects=projects,
+-        experiences=experiences,
+-        certificates=certificates,
+-
+-        linkedin_url=(
+-            profile.linkedin if profile
+-            else "https://linkedin.com"
+-        ),
+-
+-        instagram_url=(
+-            profile.instagram if profile
+-            else "https://instagram.com"
+-        ),
+-    )
+-
+-
+-# ==============================
+-# HALAMAN CERTIFICATES
+-# REDIRECT KE SECTION DI HOME
+-# ==============================
+-
+-@portfolio_bp.route("/certified")
+-def certified():
+-
+-    return redirect("/#certificates")
+-
+-
+-# ==============================
+-# QR CODE SOCIAL MEDIA
+-# ==============================
+-
+-@portfolio_bp.route("/qr/<platform>.png")
+-def qr_code(platform):
+-
+-    profile = Profile.query.order_by(
+-        Profile.id.desc()
+-    ).first()
+-
+-    url_map = {
+-        "linkedin": (
+-            profile.linkedin if profile and profile.linkedin
+-            else "https://linkedin.com"
+-        ),
+-
+-        "instagram": (
+-            profile.instagram if profile and profile.instagram
+-            else "https://instagram.com"
+-        ),
+-
+-        "github": (
+-            profile.github if profile and profile.github
+-            else "https://github.com/672023033-hub"
+-        ),
+-    }
+-
+-    target_url = url_map.get(platform)
+-
+-    if not target_url:
+-        return "Platform tidak ditemukan", 404
+-
+-    qr = qrcode.QRCode(
+-        version=1,
+-        box_size=8,
+-        border=2
+-    )
+-
+-    qr.add_data(target_url)
+-    qr.make(fit=True)
+-
+-    img = qr.make_image(
+-    image_factory=SvgPathImage,
+-    fill_color="#0b1220",
+-    back_color="#ffffff"
+-    )
+-
+-    buffer = BytesIO()
+-    img.save(buffer)
+-    buffer.seek(0)
+-
+-    return send_file(
+-    buffer,
+-    mimetype="image/svg+xml"
+-    )
+-
+-
+-# ==============================
+-# REDIRECT KE WEBSITE PROJECT
+-# ==============================
+-
+-@portfolio_bp.route("/project/<int:project_id>")
+-def project_detail(project_id):
+-
+-    project = Project.query.get_or_404(project_id)
+-
+-    project_title = (project.title or "").lower()
+-
+-    if "seminar" in project_title or "kafka" in project_title:
+-        return redirect(
+-            "https://uksw-workshop-platform-final.672023033.workers.dev/"
+-        )
+-
+-    elif "peminjaman" in project_title or "laboratorium" in project_title:
+-        return redirect(
+-            "https://program-peminjaman-atmi-lvm5.vercel.app/login"
+-        )
+-
+-    if project.link and project.link.startswith(
+-        ("https://", "http://")
+-    ):
+-        return redirect(project.link)
+-
+-    return "Link project belum tersedia.", 404
++
++from io import BytesIO
++from qrcode.image.svg import SvgPathImage
++
++import qrcode
++
++from flask import (
++    Blueprint,
++    render_template,
++    redirect,
++    send_file,
++)
++
++from models import Certificate, Experience, Profile, Project, Skill
++
++
++portfolio_bp = Blueprint("portfolio", __name__)
++
++
++# ==============================
++# HALAMAN UTAMA PORTFOLIO
++# ==============================
++
++@portfolio_bp.route("/")
++def home():
++
++    profile = Profile.query.order_by(
++        Profile.id.desc()
++    ).first()
++
++    skills = Skill.query.order_by(
++        Skill.sort_order.asc(),
++        Skill.id.asc()
++    ).all()
++
++    projects = Project.query.order_by(
++        Project.featured.desc(),
++        Project.created_at.desc()
++    ).all()
++
++    experiences = Experience.query.order_by(
++        Experience.created_at.desc()
++    ).all()
++
++    # Ambil seluruh sertifikat agar penambahan melalui halaman admin
++    # juga otomatis tampil di halaman utama.
++    certificates = Certificate.query.order_by(
++        Certificate.id.asc()
++    ).all()
++
++    return render_template(
++        "index.html",
++        profile=profile,
++        skills=skills,
++        projects=projects,
++        experiences=experiences,
++        certificates=certificates,
++
++        linkedin_url=(
++            profile.linkedin if profile
++            else "https://linkedin.com"
++        ),
++
++        instagram_url=(
++            profile.instagram if profile
++            else "https://instagram.com"
++        ),
++    )
++
++
++# ==============================
++# HALAMAN CERTIFICATES
++# REDIRECT KE SECTION DI HOME
++# ==============================
++
++@portfolio_bp.route("/certified")
++def certified():
++
++    return redirect("/#certificates")
++
++
++# ==============================
++# QR CODE SOCIAL MEDIA
++# ==============================
++
++@portfolio_bp.route("/qr/<platform>.png")
++def qr_code(platform):
++
++    profile = Profile.query.order_by(
++        Profile.id.desc()
++    ).first()
++
++    url_map = {
++        "linkedin": (
++            profile.linkedin if profile and profile.linkedin
++            else "https://linkedin.com"
++        ),
++
++        "instagram": (
++            profile.instagram if profile and profile.instagram
++            else "https://instagram.com"
++        ),
++
++        "github": (
++            profile.github if profile and profile.github
++            else "https://github.com/672023033-hub"
++        ),
++    }
++
++    target_url = url_map.get(platform)
++
++    if not target_url:
++        return "Platform tidak ditemukan", 404
++
++    qr = qrcode.QRCode(
++        version=1,
++        box_size=8,
++        border=2
++    )
++
++    qr.add_data(target_url)
++    qr.make(fit=True)
++
++    img = qr.make_image(
++    image_factory=SvgPathImage,
++    fill_color="#0b1220",
++    back_color="#ffffff"
++    )
++
++    buffer = BytesIO()
++    img.save(buffer)
++    buffer.seek(0)
++
++    return send_file(
++    buffer,
++    mimetype="image/svg+xml"
++    )
++
++
++# ==============================
++# REDIRECT KE WEBSITE PROJECT
++# ==============================
++
++@portfolio_bp.route("/project/<int:project_id>")
++def project_detail(project_id):
++
++    project = Project.query.get_or_404(project_id)
++
++    project_title = (project.title or "").lower()
++
++    if "seminar" in project_title or "kafka" in project_title:
++        return redirect(
++            "https://uksw-workshop-platform-final.672023033.workers.dev/"
++        )
++
++    elif "peminjaman" in project_title or "laboratorium" in project_title:
++        return redirect(
++            "https://program-peminjaman-atmi-lvm5.vercel.app/login"
++        )
++
++    if project.link and project.link.startswith(
++        ("https://", "http://")
++    ):
++        return redirect(project.link)
++
++    return "Link project belum tersedia.", 404
