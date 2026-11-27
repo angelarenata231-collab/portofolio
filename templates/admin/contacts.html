@@ -1,32 +1,3 @@
-{% extends "admin/base.html" %}
-
-{% block title %}Messages | Angela{% endblock %}
-
-{% block content %}
-<section class="panel">
-  <div class="section-head">
-    <p class="eyebrow">Messages</p>
-    <h1>Incoming inquiries</h1>
-  </div>
-
-  <div class="message-list">
-    {% for item in messages %}
-      <article class="message-item">
-        <div class="message-head">
-          <div>
-            <strong>{{ item.name }}</strong>
-            <small>{{ item.email }}</small>
-          </div>
-          <form method="POST" action="{{ url_for('admin.mark_message_read', message_id=item.id) }}">
-            <button type="submit" class="chip {% if item.is_read %}read{% else %}new{% endif %}">{% if item.is_read %}Read{% else %}Mark read{% endif %}</button>
-          </form>
-        </div>
-        <p class="message-subject">{{ item.subject or 'No subject' }}</p>
-        <p>{{ item.message }}</p>
-      </article>
-    {% else %}
-      <p>No messages yet.</p>
-    {% endfor %}
-  </div>
-</section>
-{% endblock %}
+\
+{% extends "admin/base.html" %}{% block title %}Messages | Angela Admin{% endblock %}{% block page_name %}Messages{% endblock %}{% block content %}
+<div class="page-heading"><p class="eyebrow">INBOUND COMMUNICATION</p><h1>Messages</h1><p class="muted">Pesan dari formulir kontak website.</p></div><section class="admin-card"><div class="card-heading"><h2>Inbox <span class="count-tag">{{ messages|length }}</span></h2></div>{% for x in messages %}<article class="inbox-item"><div class="message-avatar">{{ x.name[:1]|upper }}</div><div class="inbox-copy"><div class="inbox-title"><b>{{ x.name }}</b><span class="pill {{ 'pill-new' if not x.is_read else '' }}">{{ 'Unread' if not x.is_read else 'Read' }}</span></div><a href="mailto:{{ x.email }}">{{ x.email }}</a><small>{{ x.created_at.strftime('%d %B %Y, %H:%M') if x.created_at else '' }}</small><h3>{{ x.subject or 'No subject' }}</h3><p>{{ x.message }}</p><div class="inbox-actions">{% if not x.is_read %}<form method="post" action="{{ url_for('admin.mark_message_read',message_id=x.id) }}"><button class="secondary-btn">Mark as read</button></form>{% endif %}<a class="secondary-btn" href="mailto:{{ x.email }}?subject=Re:%20{{ x.subject|urlencode }}">Reply by email</a><form method="post" action="{{ url_for('admin.delete_message',message_id=x.id) }}" onsubmit="return confirm('Hapus pesan ini?')"><button class="danger-btn">Delete</button></form></div></div></article>{% else %}<p class="empty-state">Inbox masih kosong.</p>{% endfor %}</section>{% endblock %}

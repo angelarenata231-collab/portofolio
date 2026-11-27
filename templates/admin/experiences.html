@@ -1,44 +1,82 @@
 {% extends "admin/base.html" %}
-
-{% block title %}Experiences | Angela{% endblock %}
-
+{% block title %}Experience | Angela Admin{% endblock %}
+{% block page_name %}Experience{% endblock %}
 {% block content %}
-<section class="panel">
-  <div class="section-head">
-    <p class="eyebrow">Experience</p>
-    <h1>Work timeline</h1>
-  </div>
+<div class="page-heading">
+  <p class="eyebrow">CAREER & CAMPUS ACTIVITIES</p>
+  <h1>Experience</h1>
+  <p class="muted">Kelola perjalanan pengalaman sekaligus dokumentasi kegiatan dan kepanitiaan.</p>
+</div>
 
-  <form method="POST" class="form-card small-form">
-    <div class="form-grid compact-grid">
-      <div class="field-group">
-        <label>Role</label>
-        <input name="role" type="text" placeholder="Senior Designer" required />
-      </div>
-      <div class="field-group">
-        <label>Company</label>
-        <input name="company" type="text" placeholder="Studio Name" required />
-      </div>
-      <div class="field-group full-width">
-        <label>Description</label>
-        <textarea name="description" rows="4" placeholder="What was your role?"></textarea>
-      </div>
-    </div>
-    <button class="btn" type="submit">Add experience</button>
+<section class="admin-card" id="experience-timeline">
+  <h2>Experience Timeline</h2>
+  <p class="muted">Tambahkan pengalaman kerja, asistensi, organisasi, atau kegiatan profesional.</p>
+  <form method="post" enctype="multipart/form-data" class="form-grid">
+    <label>Role / position<input name="role" required></label>
+    <label>Organization<input name="company" required></label>
+    <label>Period<input name="period" placeholder="2025 – 2026"></label>
+    <label class="full">Description<textarea name="description" rows="3"></textarea></label>
+    <label class="full">Experience image<input type="file" name="image_file" accept="image/jpeg,image/png,image/webp"></label>
+    <div class="form-actions full"><button class="primary-btn" type="submit">＋ Add experience</button></div>
   </form>
+</section>
 
-  <div class="table-list admin-list">
-    {% for item in experiences %}
-      <div class="list-row list-row-space">
-        <div>
-          <strong>{{ item.role }}</strong>
-          <small>{{ item.company }} • {{ item.period }}</small>
-        </div>
-        <span class="chip">{{ item.period }}</span>
-      </div>
-    {% else %}
-      <p>No experiences yet.</p>
-    {% endfor %}
-  </div>
+<section class="admin-card">
+  <h2>Experience Timeline Entries</h2>
+  {% for x in experiences %}
+  <details class="manage-row">
+    <summary><span class="row-number">{{ loop.index }}</span><span class="row-main"><b>{{ x.role }}</b><small>{{ x.company }} · {{ x.period }}</small></span><span class="edit-hint">Edit⌄</span></summary>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.update_experience', item_id=x.id) }}" class="form-grid inline-edit">
+      <label>Role<input name="role" value="{{ x.role }}" required></label>
+      <label>Organization<input name="company" value="{{ x.company }}" required></label>
+      <label>Period<input name="period" value="{{ x.period }}"></label>
+      <label class="full">Description<textarea name="description" rows="3">{{ x.description }}</textarea></label>
+      <label class="full">Replace experience image<input type="file" name="image_file" accept="image/jpeg,image/png,image/webp">{% if x.image_url %}<img class="upload-preview" src="{{ x.image_url }}" alt="Current experience image">{% endif %}</label>
+      <div class="form-actions full"><button class="primary-btn" type="submit">Save changes</button></div>
+    </form>
+    <form method="post" action="{{ url_for('admin.delete_experience', item_id=x.id) }}" onsubmit="return confirm('Hapus pengalaman ini?')"><button class="danger-btn" type="submit">Delete experience</button></form>
+  </details>
+  {% else %}<p class="empty-state">Belum ada pengalaman.</p>{% endfor %}
+</section>
+
+<section class="admin-card" id="campus-memories">
+  <p class="eyebrow">✦ CAMPUS MEMORIES & COMMITTEES</p>
+  <h2>Dokumentasi Kegiatan & Kepanitiaan</h2>
+  <p class="muted">Kelola foto Polaroid yang tampil di website utama. URL Cloudinary maupun URL gambar lokal yang sudah digunakan dapat dipertahankan.</p>
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.add_gallery_item') }}" class="form-grid">
+    <label>Judul foto<input name="gallery_title" required placeholder="Panitia LDKM 2026"></label>
+    <label>Alt text<input name="gallery_alt_text" placeholder="Deskripsi singkat foto"></label>
+    <label class="full">Upload photo<input type="file" name="gallery_image_file" accept="image/jpeg,image/png,image/webp"></label><label class="full">Legacy/manual image URL (opsional jika upload file)</label><input name="gallery_image_url" placeholder="https://res.cloudinary.com/... atau /static/images/...">
+    <label class="full">Caption<input name="gallery_caption" placeholder="Leadership Development · UKSW"></label>
+    <label>Urutan<input type="number" name="sort_order" min="0" value="{{ items|length + 1 }}"></label>
+    <label>Posisi X<input type="number" name="target_x" step="0.01" value="0"></label>
+    <label>Posisi Y<input type="number" name="target_y" step="0.01" value="0"></label>
+    <label>Rotasi (derajat)<input type="number" name="target_rot" step="0.1" value="0"></label>
+    <div class="form-actions full"><button class="primary-btn" type="submit">＋ Tambah dokumentasi</button></div>
+  </form>
+</section>
+
+<section class="admin-card">
+  <div class="page-heading"><h2>Polaroid Collection <span class="muted">({{ items|length }})</span></h2><p class="muted">Edit judul, caption, gambar, urutan, posisi, dan rotasi masing-masing kartu.</p></div>
+  {% for item in items %}
+  <details class="manage-row">
+    <summary><span class="row-number">{{ item.sort_order }}</span><span class="row-main"><b>{{ item.title }}</b><small>{{ item.caption }}</small></span><span class="edit-hint">Edit⌄</span></summary>
+    <div style="display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:1rem;align-items:start;margin:1rem 0;">
+      <img src="{{ item.image_url }}" alt="{{ item.alt_text or item.title }}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#111827;">
+      <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.update_gallery_item', item_id=item.id) }}" class="form-grid">
+        <label>Judul<input name="gallery_title" value="{{ item.title }}" required></label>
+        <label>Alt text<input name="gallery_alt_text" value="{{ item.alt_text or '' }}"></label>
+        <label class="full">Upload replacement photo<input type="file" name="gallery_image_file" accept="image/jpeg,image/png,image/webp"><img class="upload-preview" src="{{ item.image_url }}" alt="Current gallery image"></label><label class="full">Legacy/manual image URL<input name="gallery_image_url" value="{{ item.image_url }}"></label>
+        <label class="full">Caption<input name="gallery_caption" value="{{ item.caption or '' }}"></label>
+        <label>Urutan<input type="number" name="sort_order" min="0" value="{{ item.sort_order }}"></label>
+        <label>Posisi X<input type="number" name="target_x" step="0.01" value="{{ item.target_x }}"></label>
+        <label>Posisi Y<input type="number" name="target_y" step="0.01" value="{{ item.target_y }}"></label>
+        <label>Rotasi<input type="number" name="target_rot" step="0.1" value="{{ item.target_rot }}"></label>
+        <div class="form-actions full"><button class="primary-btn" type="submit">Simpan perubahan</button></div>
+      </form>
+    </div>
+    <form method="post" action="{{ url_for('admin.delete_gallery_item', item_id=item.id) }}" onsubmit="return confirm('Hapus foto dokumentasi ini dari website?')"><button class="danger-btn" type="submit">Hapus dokumentasi</button></form>
+  </details>
+  {% else %}<p class="empty-state">Belum ada dokumentasi.</p>{% endfor %}
 </section>
 {% endblock %}

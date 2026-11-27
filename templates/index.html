@@ -1,503 +1,923 @@
-﻿{% extends "base.html" %} {% block title %}Angela | Portfolio{% endblock %} {%
-block content %}
+{% extends "base.html" %}
 
-<!-- =========================
+{% block title %}Angela Renata Evlyne | Portfolio{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================================================
      HERO SECTION
-========================= -->
-<section class="hero-shell shell-section">
+     ========================================================================== -->
+<section id="home" class="hero-section">
   <div class="container hero-grid">
-    <div class="profile-panel">
-      <div class="profile-image-wrap">
-        <img
-          src="{{ profile.profile_image if profile and profile.profile_image else 'https://res.cloudinary.com/brxlfodb/image/upload/v1794218529/portfolio/profile/profile-portrait.png' }}"
-          alt="{{ profile.name if profile else 'Angela' }} portrait"
-        />
-      </div>
-    </div>
-
-    <div class="hero-copy">
-      <p class="eyebrow">Hello, I'm</p>
-
-      <div class="hero-marquee" aria-label="ANGELA RENATA EVLYNE">
-        <div class="marquee-track">
-          <span>ANGELA RENATA EVLYNE</span>
-        </div>
-      </div>
-
-      <p class="lead">
-        Saya sedang menempuh pendidikan di Fakultas Teknologi Informasi dengan
-        jurusan Teknik Informatika di Universitas Kristen Satya Wacana,
-        Salatiga.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- =========================
-     ABOUT SECTION
-========================= -->
-<section id="about" class="container shell-section">
-  <div class="section-head">
-    <p class="eyebrow">About me</p>
-    <h2>Profile summary</h2>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-copy">
-      <p>
-        {{ profile.bio if profile and profile.bio else 'Computer Science student
-        with a focus on Software Engineering at Satya Wacana Christian
-        University, currently in semester 7 with a GPA of 3.76/4.00. Experienced
-        in building Android applications with Kotlin, queueing systems using
-        Apache Kafka and Redis, and the Laboratory Equipment Borrowing Website
-        for the ATMI Polytechnic Lab Project. Comfortable working in teams,
-        serving as a teaching assistant, and organizing committee activities.
-        Seeking an internship in Software Development with a focus on Backend
-        and Frontend.' }}
-      </p>
-    </div>
-
-    <div class="about-boxes">
-      <div class="info-box">
-        <div class="info-head">
-          <span class="info-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
-              />
-              <path d="m5.2 7.2 6.8 5.3 6.8-5.3" />
-            </svg>
-          </span>
-          <strong>Email</strong>
-        </div>
-        <span>angelarenata231@gmail.com</span>
-      </div>
-
-      <div class="info-box">
-        <div class="info-head">
-          <span class="info-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 2.8v3.2" />
-              <path d="M16 2.8v3.2" />
-              <rect x="4.5" y="5.2" width="15" height="15.3" rx="2.5" />
-              <path d="M4.5 9.5h15" />
-              <path d="M12 12.3v4.5" />
-              <path d="M9.2 15.8h5.6" />
-            </svg>
-          </span>
-          <strong>Tempat, Tanggal Lahir</strong>
-        </div>
-        <span>Salatiga, 23 Februari 2005</span>
-      </div>
-
-      <div class="info-box">
-        <div class="info-head">
-          <span class="info-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" />
-              <circle cx="12" cy="10" r="2.5" />
-            </svg>
-          </span>
-          <strong>Alamat</strong>
-        </div>
-        <span>
-          Jl. Salatiga-Bringin, Kadipiro, Kauman Lor, Kec. Pabelan, Kabupaten
-          Semarang, Jawa Tengah
+    <!-- Hero Copy (Left) -->
+    <div class="hero-copy-wrap reveal-on-scroll">
+      <div class="hero-badge-wrap">
+        <span class="status-badge">
+          <span class="status-dot"></span> OPEN TO INTERNSHIP OPPORTUNITIES
         </span>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- =========================
-     SKILLS SECTION
-========================= -->
-<section id="skills" class="container shell-section skills-section">
-  <div class="section-head">
-    <p class="eyebrow">My Expertise</p>
-    <h2>Skills & Technologies</h2>
-  </div>
+      <p class="hero-kicker">HELLO, I'M</p>
 
-  <div class="skills-grid">
-    {% for group_name, items in skills|groupby('category') %}
-    <article class="skill-card">
-      <div class="skill-card-header">
-        <div class="skill-icon">
-          {% if 'Bahasa' in group_name %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path
-              d="M6 9h1m3 0h1m3 0h1m3 0h1
-               M6 12h1m3 0h1m3 0h1m3 0h1
-               M8 15h8"
-            />
-          </svg>
+      <h1 class="hero-title">
+        ANGELA<br />
+        <span class="gradient-text">RENATA EVLYNE</span><span class="accent-dot">.</span>
+      </h1>
 
-          {% elif 'Framework' in group_name %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path
-              d="M12 2v3m0 14v3M2 12h3m14 0h3
-               M4.9 4.9 7 7m10 10 2.1 2.1
-               M19.1 4.9 17 7M7 17l-2.1 2.1"
-            />
-          </svg>
-
-          {% elif 'Frontend' in group_name %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m12 3 9 9-9 9-9-9 9-9Z" />
-          </svg>
-
-          {% elif 'Backend' in group_name %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M9 7a3 3 0 1 1-3-3
-               3 3 0 0 1 3 3v10
-               a3 3 0 1 1-3-3h12
-               a3 3 0 1 1-3 3V7
-               a3 3 0 1 1 3 3H6"
-            />
-          </svg>
-
-          {% elif 'Design' in group_name %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="m12 2 2.1 7.9L22 12
-               l-7.9 2.1L12 22l-2.1-7.9
-               L2 12l7.9-2.1L12 2Z"
-            />
-          </svg>
-
-          {% elif 'Tools' in group_name %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="4" width="6" height="6" rx="1" />
-            <rect x="14" y="4" width="6" height="6" rx="1" />
-            <rect x="4" y="14" width="6" height="6" rx="1" />
-            <rect x="14" y="14" width="6" height="6" rx="1" />
-          </svg>
-
-          {% else %}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="m12 2 2.1 7.9L22 12
-               l-7.9 2.1L12 22l-2.1-7.9
-               L2 12l7.9-2.1L12 2Z"
-            />
-          </svg>
-          {% endif %}
-        </div>
-
-        <span class="skill-count"> {{ items|length }} Skills </span>
-      </div>
-
-      <h3>{{ group_name }}</h3>
-
-      <div class="skill-card-tags">
-        {% for skill in items %}
-        <span class="skill-tag">{{ skill.name }}</span>
-        {% endfor %}
-      </div>
-
-      <div class="skill-card-footer">
-        <span>Angela's Skill Set</span>
-        <span class="skill-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </span>
-      </div>
-    </article>
-
-    {% else %}
-    <div class="skills-empty">
-      <h3>No skills available</h3>
-      <p>Skills will appear here once they have been added.</p>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- =========================
-     PROJECTS SECTION
-========================= -->
-<section id="projects" class="container shell-section">
-  <div class="section-head">
-    <p class="eyebrow">Projects</p>
-    <h2>Projects I have built</h2>
-  </div>
-
-  <div class="project-grid">
-    {% for project in projects %} {% set title = project.title|lower %} {% if
-    'perancangan dan implementasi sistem antrean pendaftaran seminar' in title
-    or 'website peminjaman barang laboratorium' in title %}
-
-    <article class="project-card">
-      <div class="project-document">
-        <div class="document-top">
-          <span class="document-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"
-              />
-            </svg>
-          </span>
-        </div>
-
-        <div class="document-line"></div>
-
-        <span class="document-category"> {{ project.category }} </span>
-
-        <h3>{{ project.title }}</h3>
-
-        <p>{{ project.summary }}</p>
-
-        <div class="document-footer">
-          <span>{{ project.stack }}</span>
-          <span>Portfolio Project</span>
-        </div>
-      </div>
-
-      <div class="project-body">
-        {% if 'perancangan dan implementasi' in title %}
-
-        <a
-          href="https://uksw-workshop-platform-final.672023033.workers.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-link"
-        >
-          Lihat project
-          <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </a>
-
-        {% elif 'website peminjaman barang laboratorium' in title %}
-
-        <a
-          href="https://program-peminjaman-atmi-lvm5.vercel.app/login"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-link"
-        >
-          Lihat project
-          <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </a>
-
-        {% endif %}
-      </div>
-    </article>
-
-    {% endif %} {% endfor %}
-  </div>
-</section>
-
-<!-- =========================
-     EXPERIENCE SECTION
-========================= -->
-<section id="experience" class="container shell-section">
-  <div class="section-head">
-    <p class="eyebrow">Work experience</p>
-    <h2>Teaching Assistant</h2>
-  </div>
-
-  <div class="experience-layout">
-    <article class="experience-card">
-      <div class="experience-image">
-        <img
-          src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218531/portfolio/experience/experience-01.jpg"
-          alt="Asisten Dosen Pengantar Teknologi Informasi"
-        />
-      </div>
-
-      <div class="experience-copy">
-        <span class="period">2025</span>
-
-        <h3>Asisten Dosen Pengantar Teknologi Informasi</h3>
-
-        <p>
-          Mendampingi pembelajaran konsep dasar TI, membantu mahasiswa
-          mengerjakan tugas, dan berkoordinasi dengan dosen.
-        </p>
-      </div>
-    </article>
-
-    <article class="experience-card">
-      <div class="experience-image">
-        <img
-          src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218533/portfolio/experience/experience-02.jpg"
-          alt="Asisten Dosen Matematika Diskrit"
-        />
-      </div>
-
-      <div class="experience-copy">
-        <span class="period">2024-2025</span>
-
-        <h3>Asisten Dosen Matematika Diskrit</h3>
-
-        <p>
-          Membimbing mahasiswa memahami materi dan menyelesaikan soal dengan
-          pendekatan logis dan sistematis.
-        </p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- =========================
-     ORGANIZATIONS SECTION
-========================= -->
-<section id="organizations" class="container shell-section">
-  <div class="section-head">
-    <p class="eyebrow">Committees</p>
-    <h2>Campus Activities</h2>
-  </div>
-
-  <div class="org-grid">
-    <article class="org-card">
-      <div class="org-image">
-        <img
-          src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218534/portfolio/organization/organization-01.jpg"
-          alt="Campus event committee"
-        />
-      </div>
-      <h3>Panitia LDKM 2026</h3>
-    </article>
-
-    <article class="org-card">
-      <div class="org-image">
-        <img
-          src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218536/portfolio/organization/organization-02.jpg"
-          alt="Student community activity"
-        />
-      </div>
-      <h3>Panitia FTI Days 2025</h3>
-    </article>
-
-    <article class="org-card">
-      <div class="org-image">
-        <img
-          src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218536/portfolio/organization/organization-03.jpg"
-          alt="Volunteer event"
-        />
-      </div>
-      <h3>Panitia LDKM 2025</h3>
-    </article>
-
-    <article class="org-card">
-      <div class="org-image">
-        <img
-          src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218537/portfolio/organization/organization-04.jpg"
-          alt="Program coordinator"
-        />
-      </div>
-      <h3>Panitia FIT Competition 2025</h3>
-    </article>
-  </div>
-</section>
-
-<!-- =========================
-     AWARDS SECTION
-========================= -->
-<section id="awards" class="container shell-section">
-  <div class="section-head">
-    <p class="eyebrow">Awards</p>
-    <h2>Achievements & Scholarships</h2>
-  </div>
-
-  <div class="award-card">
-    <div class="award-image">
-      <img
-        src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218539/portfolio/awards/awards.jpg"
-        alt="Awards and scholarship achievement"
-      />
-    </div>
-
-    <div class="award-copy">
-      <span class="award-label">GenBI</span>
-
-      <h3>Penerima Beasiswa 2025</h3>
-
-      <p>
-        Penghargaan dan dukungan finansial untuk mahasiswa yang berprestasi
-        serta berkomitmen untuk terus berkembang dalam bidang akademik dan
-        kepemimpinan.
+      <p class="hero-subtitle">
+        Informatics Engineering Student <span class="dot">·</span> UKSW
+        <span class="dot">·</span> Aspiring Software Engineer
       </p>
-    </div>
-  </div>
-</section>
 
-<!-- ==============================
-     CERTIFICATES SECTION
-============================== -->
+      <p class="hero-desc">
+        Saya berfokus pada pengembangan solusi perangkat lunak yang fungsional, terstruktur, 
+        serta menghadirkan performa andal dan pengalaman digital yang berdampak.
+      </p>
 
-<section id="certificates" class="container shell-section">
-  <div class="section-head">
-    <p class="eyebrow">Certificates</p>
-    <h2>Certificate History</h2>
-    <p>
-      A collection of certifications and achievements from my learning journey
-      and professional development.
-    </p>
-  </div>
+      <div class="hero-actions">
+        <a
+          class="btn-primary"
+          href="{{ url_for('static', filename='files/CV_Angela_Renata_Evlyne.pdf') }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lihat CV <span>↗</span>
+        </a>
+        <a class="btn-secondary" href="#contact">
+          Get in Touch
+        </a>
+      </div>
 
-  <div class="cert-grid">
-    {% for cert in certificates %}
-
-    <article class="cert-card">
-      <span class="year-tag"> {{ cert.year or "Achievement" }} </span>
-
-      <div class="certificate-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path
-            d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"
+      <div class="hero-person-tag">
+        <div class="hero-person-avatar">
+          <img
+            src="{{ profile.profile_image if profile and profile.profile_image else url_for('static', filename='images/profile-portrait.png') }}"
+            alt="Foto Angela Renata Evlyne"
           />
-        </svg>
+        </div>
+        <div class="hero-person-info">
+          <span class="hero-person-name">ANGELA RENATA EVLYNE</span>
+          <span class="hero-person-loc">Salatiga, Jawa Tengah, Indonesia</span>
+        </div>
       </div>
-      <h3>{{ cert.name }}</h3>
+    </div>
 
-      <p>{{ cert.issuer }}</p>
+    <!-- Hero Visual Card (Right) -->
+    <div class="hero-visual-card reveal-on-scroll">
+      <div class="hero-card-glow"></div>
 
-      <small> {{ cert.description or "Certificate of Achievement" }} </small>
-    </article>
+      <div class="hero-photo-frame">
+        <img
+          src="{{ profile.profile_image if profile and profile.profile_image else url_for('static', filename='images/profile-portrait.png') }}"
+          alt="Foto profil resmi Angela Renata Evlyne"
+        />
+      </div>
 
-    {% else %}
+      <!-- Floating Stat Badges -->
+      <div class="floating-stat-chip chip-top-right">
+        <div class="chip-icon">✦</div>
+        <div class="chip-content">
+          <span class="chip-value">IPK 3.76</span>
+          <span class="chip-label">Skala 4.00</span>
+        </div>
+      </div>
 
-    <p>No certificates available.</p>
+      <div class="floating-stat-chip chip-bottom-left">
+        <div class="chip-icon">⌖</div>
+        <div class="chip-content">
+          <span class="chip-value">UKSW</span>
+          <span class="chip-label">Teknik Informatika '23</span>
+        </div>
+      </div>
+    </div>
 
-    {% endfor %}
+    <!-- Scroll Explorer Indicator -->
+    <a class="hero-scroll-btn" href="#about">
+      <span>SCROLL TO EXPLORE</span>
+      <span class="scroll-arrow-bounce">↓</span>
+    </a>
   </div>
 </section>
 
-<!-- =========================
-     CONTACT SECTION
-========================= -->
-<section id="contact" class="contact-qr-only">
-  <div class="qr-container">
-    <div class="qr-box">
-      <img
-        src="{{ url_for('portfolio.qr_code', platform='linkedin') }}"
-        alt="LinkedIn QR Code"
-      />
-      <span>LinkedIn</span>
+<!-- ==========================================================================
+     ABOUT SECTION
+     ========================================================================== -->
+<section id="about" class="section-wrapper">
+  <div class="container">
+    <div class="section-head reveal-on-scroll">
+      <p class="section-eyebrow">✦ 01 . TENTANG SAYA</p>
+      <h2 class="section-title">Profil & Ringkasan<span>.</span></h2>
+      <p class="section-lead">
+        Mengenal lebih dekat latar belakang akademik, fokus keahlian, dan perjalanan saya di dunia teknologi.
+      </p>
     </div>
 
-    <div class="qr-box">
-      <img
-        src="{{ url_for('portfolio.qr_code', platform='instagram') }}"
-        alt="Instagram QR Code"
-      />
-      <span>Instagram</span>
+    <div class="about-grid">
+      <!-- Narrative & Metrics Card -->
+      <div class="about-card-narrative reveal-on-scroll">
+        <p>
+          Mahasiswa semester 7 S1 Teknik Informatika di Universitas Kristen Satya Wacana (UKSW)
+          dengan peminatan <strong>Rekayasa Perangkat Lunak</strong> dan IPK <strong>3,76 / 4,00</strong>.
+        </p>
+        <p>
+          Memiliki pengalaman konkret dalam pengembangan aplikasi Android menggunakan <strong>Kotlin</strong>,
+          aplikasi web berbasis <strong>Laravel & Flask</strong>, perancangan basis data <strong>SQL</strong>, 
+          serta implementasi arsitektur sistem antrean menggunakan <strong>Apache Kafka</strong> dan <strong>Redis</strong>.
+        </p>
+        <p>
+          Antusias untuk terus mengasah kemampuan teknis, memecahkan masalah kompleks, dan berkontribusi secara nyata
+          dalam proyek-proyek rekayasa perangkat lunak berskala industri.
+        </p>
+
+        <!-- Stats Bar -->
+        <div class="about-metrics-bar">
+          <div class="metric-item">
+            <span class="metric-number">3.76<span>/4.00</span></span>
+            <span class="metric-label">IPK Kumulatif</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-number">6+<span> Proyek</span></span>
+            <span class="metric-label">Software & AI</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-number">4+<span> Sertifikasi</span></span>
+            <span class="metric-label">Google, BNSP, Oracle</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Info Stack -->
+      <div class="about-info-stack reveal-on-scroll">
+        <div class="info-glass-card">
+          <div class="info-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <div class="info-text-group">
+            <span class="info-title">Email Resmi</span>
+            <span class="info-val">angelarenata231@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="info-glass-card">
+          <div class="info-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div class="info-text-group">
+            <span class="info-title">Pendidikan</span>
+            <span class="info-val">S1 Teknik Informatika · UKSW</span>
+          </div>
+        </div>
+
+        <div class="info-glass-card">
+          <div class="info-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="info-text-group">
+            <span class="info-title">Domisili</span>
+            <span class="info-val">Salatiga, Jawa Tengah, Indonesia</span>
+          </div>
+        </div>
+
+        <div class="info-glass-card">
+          <div class="info-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div class="info-text-group">
+            <span class="info-title">Fokus & Minat</span>
+            <span class="info-val">Software Engineering & Backend Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SKILLS & TECH STACK SECTION
+     ========================================================================== -->
+<section id="skills" class="section-wrapper">
+  <div class="container">
+    <div class="section-head reveal-on-scroll">
+      <p class="section-eyebrow">✦ 02 . KEAHLIAN TEKNOLOGI</p>
+      <h2 class="section-title">Skills & Technologies<span>.</span></h2>
+      <p class="section-lead">
+        Teknologi, framework, dan perangkat yang rutin saya gunakan dalam merancang dan mengembangkan aplikasi.
+      </p>
     </div>
 
-    <div class="qr-box">
-      <img
-        src="{{ url_for('portfolio.qr_code', platform='github') }}"
-        alt="GitHub QR Code"
-      />
-      <span>GitHub</span>
+    <div class="skills-grid">
+      {% for group_name, items in skills|groupby('category') %}
+      <article class="skill-card reveal-on-scroll">
+        <div class="skill-card-top">
+          <div class="skill-category-icon">
+            {% if 'Bahasa' in group_name or 'Program' in group_name %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            {% elif 'Framework' in group_name or 'Backend' in group_name %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+            {% elif 'Design' in group_name or 'UI' in group_name %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path>
+            </svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            {% endif %}
+          </div>
+          <span class="skill-count-badge">{{ items|length }} Keahlian</span>
+        </div>
+
+        <h3 class="skill-category-title">{{ group_name }}</h3>
+
+        <div class="skill-tags-wrap">
+          {% for skill in items %}
+          <span class="skill-chip">
+            <span>{{ skill.name }}</span>
+          </span>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     PORTFOLIO / PROJECTS SECTION
+     ========================================================================== -->
+<section id="portfolio" class="section-wrapper">
+  <div class="container">
+    <div class="section-head text-center reveal-on-scroll">
+      <p class="section-eyebrow">✦ 03 . KARYA PILIHAN</p>
+      <h2 class="section-title">Selected Projects<span>.</span></h2>
+      <p class="section-lead">
+        Kumpulan proyek rekayasa perangkat lunak, sistem antrean terdistribusi, aplikasi mobile, serta machine learning.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="portfolio-tabs-container reveal-on-scroll">
+      <button class="portfolio-tab-pill is-active" type="button" data-filter="all">
+        <span>⌘</span> Semua Proyek
+      </button>
+      <button class="portfolio-tab-pill" type="button" data-filter="backend">
+        <span>⚡</span> Backend & System
+      </button>
+      <button class="portfolio-tab-pill" type="button" data-filter="web">
+        <span>🌐</span> Web Application
+      </button>
+      <button class="portfolio-tab-pill" type="button" data-filter="android">
+        <span>📱</span> Android Mobile
+      </button>
+      <button class="portfolio-tab-pill" type="button" data-filter="machine learning">
+        <span>🧠</span> AI & Machine Learning
+      </button>
+      <button class="portfolio-tab-pill" type="button" data-filter="certificates">
+        <span>♧</span> Sertifikat (4)
+      </button>
+      <button class="portfolio-tab-pill" type="button" data-filter="awards">
+        <span>♜</span> Penghargaan
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+      <!-- Project 01 -->
+      <article class="project-card reveal-on-scroll" data-category="backend">
+        <div>
+          <div class="project-card-header">
+            <span class="project-idx">01</span>
+            <span class="project-category-tag">Backend System</span>
+          </div>
+          <h3 class="project-title">Sistem Antrean Pendaftaran Seminar</h3>
+          <p class="project-desc">
+            Perancangan arsitektur sistem antrean registrasi seminar memanfaatkan Apache Kafka sebagai message broker terdistribusi dan Redis untuk pemrosesan data real-time berkecepatan tinggi.
+          </p>
+          <div class="project-stack-wrap">
+            <span class="stack-tag">Apache Kafka</span>
+            <span class="stack-tag">Redis</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="project-card-footer">
+          <span class="project-date">Juli 2026</span>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+              Detail
+            </button>
+            <a
+              href="https://uksw-workshop-platform-final.672023033.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link-btn"
+            >
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 02 -->
+      <article class="project-card reveal-on-scroll" data-category="web">
+        <div>
+          <div class="project-card-header">
+            <span class="project-idx">02</span>
+            <span class="project-category-tag">Web Application</span>
+          </div>
+          <h3 class="project-title">Website Peminjaman Barang Laboratorium</h3>
+          <p class="project-desc">
+            Aplikasi web untuk mengelola transaksi peminjaman, pengembalian alat, inventarisasi data peralatan laboratorium Politeknik ATMI, dan status ketersediaan barang secara otomatis.
+          </p>
+          <div class="project-stack-wrap">
+            <span class="stack-tag">Laravel</span>
+            <span class="stack-tag">PHP</span>
+            <span class="stack-tag">MySQL</span>
+            <span class="stack-tag">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="project-card-footer">
+          <span class="project-date">Juli 2026</span>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+              Detail
+            </button>
+            <a
+              href="https://program-peminjaman-atmi-lvm5.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link-btn"
+            >
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03 -->
+      <article class="project-card reveal-on-scroll" data-category="android">
+        <div>
+          <div class="project-card-header">
+            <span class="project-idx">03</span>
+            <span class="project-category-tag">Android Application</span>
+          </div>
+          <h3 class="project-title">KOVTAPA – Aplikasi Kasir Android</h3>
+          <p class="project-desc">
+            Aplikasi Point of Sale (POS) Android dengan autentikasi multi-role, manajemen katalog produk, keranjang belanja dinamis, pengurangan stok otomatis, dan pembuatan struk digital.
+          </p>
+          <div class="project-stack-wrap">
+            <span class="stack-tag">Kotlin</span>
+            <span class="stack-tag">Android XML</span>
+            <span class="stack-tag">SQLite</span>
+            <span class="stack-tag">RecyclerView</span>
+          </div>
+        </div>
+
+        <div class="project-card-footer">
+          <span class="project-date">Juli 2026</span>
+          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+            Detail Proyek ↗
+          </button>
+        </div>
+      </article>
+
+      <!-- Project 04 -->
+      <article class="project-card reveal-on-scroll" data-category="machine learning">
+        <div>
+          <div class="project-card-header">
+            <span class="project-idx">04</span>
+            <span class="project-category-tag">Image Processing</span>
+          </div>
+          <h3 class="project-title">Image Enhancement Using Brightness Adjustment & CLAHE</h3>
+          <p class="project-desc">
+            Peningkatan kualitas citra digital melalui algoritma penyesuaian kecerahan dan Contrast Limited Adaptive Histogram Equalization (CLAHE) dengan visualisasi perbandingan histogram.
+          </p>
+          <div class="project-stack-wrap">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">OpenCV</span>
+            <span class="stack-tag">NumPy</span>
+            <span class="stack-tag">Matplotlib</span>
+          </div>
+        </div>
+
+        <div class="project-card-footer">
+          <span class="project-date">Desember 2025</span>
+          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+            Detail Proyek ↗
+          </button>
+        </div>
+      </article>
+
+      <!-- Project 05 -->
+      <article class="project-card reveal-on-scroll" data-category="machine learning">
+        <div>
+          <div class="project-card-header">
+            <span class="project-idx">05</span>
+            <span class="project-category-tag">Machine Learning</span>
+          </div>
+          <h3 class="project-title">Breast Cancer Classification Using Machine Learning</h3>
+          <p class="project-desc">
+            Klasifikasi tumor jinak dan ganas melalui data preprocessing komprehensif, eksplorasi fitur, dan perbandingan 11 model algoritma. Gradient Boosting Classifier mencapai akurasi 98,8%.
+          </p>
+          <div class="project-stack-wrap">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">Scikit-learn</span>
+            <span class="stack-tag">XGBoost</span>
+            <span class="stack-tag">Pandas</span>
+          </div>
+        </div>
+
+        <div class="project-card-footer">
+          <span class="project-date">April 2025</span>
+          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+            Detail Proyek ↗
+          </button>
+        </div>
+      </article>
+
+      <!-- Project 06 -->
+      <article class="project-card reveal-on-scroll" data-category="machine learning">
+        <div>
+          <div class="project-card-header">
+            <span class="project-idx">06</span>
+            <span class="project-category-tag">Deep Learning</span>
+          </div>
+          <h3 class="project-title">Daily Maximum Temperature Prediction Using LSTM – Larantuka</h3>
+          <p class="project-desc">
+            Prediksi suhu maksimum harian menggunakan data historis satelit NASA POWER dengan arsitektur Long Short-Term Memory (LSTM), metrik evaluasi MAE & RMSE, dan recursive forecasting hingga 2031.
+          </p>
+          <div class="project-stack-wrap">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">TensorFlow</span>
+            <span class="stack-tag">LSTM</span>
+            <span class="stack-tag">MinMaxScaler</span>
+          </div>
+        </div>
+
+        <div class="project-card-footer">
+          <span class="project-date">Februari 2026</span>
+          <button type="button" class="btn-project-detail project-link-btn" style="background: none; border: none; cursor: pointer;">
+            Detail Proyek ↗
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Certificates Panel (Hidden by default, shown via tabs or direct click) -->
+    <div id="panel-certificates" class="certificates-grid" style="display: none; margin-top: 1rem;">
+      <!-- Cert 01 -->
+      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/google-gemini.pdf') }}">
+        <div class="cert-preview-box">
+          <img
+            src="{{ url_for('static', filename='images/certificates/google-gemini.jpg') }}"
+            alt="Sertifikat Google Gemini"
+            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            style="display: none;"
+          />
+          <div class="cert-placeholder-fallback">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">Google for Education</span>
+            <span style="font-size: 0.72rem; color: #64748b;">Gemini Certified Student</span>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div>
+            <span class="cert-issuer-badge">Google for Education</span>
+            <h3 class="cert-title">Gemini Certified Student</h3>
+            <p class="cert-date">April 2026</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+              Preview ↗
+            </button>
+            <a
+              href="{{ url_for('static', filename='images/certificates/google-gemini.pdf') }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-action-btn"
+              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+              title="Buka Dokumen PDF"
+            >
+              PDF ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cert 02 -->
+      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/bnsp-social-media.pdf') }}">
+        <div class="cert-preview-box">
+          <img
+            src="{{ url_for('static', filename='images/certificates/bnsp-social-media.jpg') }}"
+            alt="Sertifikat BNSP"
+            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            style="display: none;"
+          />
+          <div class="cert-placeholder-fallback">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="7" y1="8" x2="17" y2="8"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="7" y1="16" x2="13" y2="16"></line>
+            </svg>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">BNSP RI</span>
+            <span style="font-size: 0.72rem; color: #64748b;">Kompetensi Pemasaran Media Sosial</span>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div>
+            <span class="cert-issuer-badge">BNSP Republik Indonesia</span>
+            <h3 class="cert-title">Sertifikat Kompetensi Pemasaran Media Sosial</h3>
+            <p class="cert-date">Oktober 2025 – 2028</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+              Preview ↗
+            </button>
+            <a
+              href="{{ url_for('static', filename='images/certificates/bnsp-social-media.pdf') }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-action-btn"
+              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+              title="Buka Dokumen PDF"
+            >
+              PDF ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cert 03 -->
+      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/oracle-database-design.pdf') }}">
+        <div class="cert-preview-box">
+          <img
+            src="{{ url_for('static', filename='images/certificates/oracle-database-design.jpg') }}"
+            alt="Sertifikat Oracle Database Design"
+            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            style="display: none;"
+          />
+          <div class="cert-placeholder-fallback">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">Oracle Academy</span>
+            <span style="font-size: 0.72rem; color: #64748b;">Database Design</span>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div>
+            <span class="cert-issuer-badge">Oracle Academy</span>
+            <h3 class="cert-title">Database Design Award of Completion</h3>
+            <p class="cert-date">Desember 2025</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+              Preview ↗
+            </button>
+            <a
+              href="{{ url_for('static', filename='images/certificates/oracle-database-design.pdf') }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-action-btn"
+              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+              title="Buka Dokumen PDF"
+            >
+              PDF ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cert 04 -->
+      <article class="cert-card" data-pdf="{{ url_for('static', filename='images/certificates/oracle-sql.pdf') }}">
+        <div class="cert-preview-box">
+          <img
+            src="{{ url_for('static', filename='images/certificates/oracle-sql.jpg') }}"
+            alt="Sertifikat Oracle SQL"
+            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            style="display: none;"
+          />
+          <div class="cert-placeholder-fallback">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #93c5fd;">Oracle Academy</span>
+            <span style="font-size: 0.72rem; color: #64748b;">Database Programming with SQL</span>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div>
+            <span class="cert-issuer-badge">Oracle Academy</span>
+            <h3 class="cert-title">Database Programming with SQL</h3>
+            <p class="cert-date">Desember 2025</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+            <button type="button" class="cert-action-btn btn-view-cert" style="flex: 1;">
+              Preview ↗
+            </button>
+            <a
+              href="{{ url_for('static', filename='images/certificates/oracle-sql.pdf') }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-action-btn"
+              style="padding: 0.55rem 0.75rem; background: rgba(44,103,237,0.15); border-color: rgba(60,132,246,0.3); color: #93c5fd;"
+              title="Buka Dokumen PDF"
+            >
+              PDF ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Awards Panel (Hidden by default) -->
+    <div id="panel-awards" style="display: none; margin-top: 1rem;">
+      <article class="award-hero-card">
+        <div class="award-img-box">
+          <img
+            src="https://res.cloudinary.com/brxlfodb/image/upload/v1794218539/portfolio/awards/awards.jpg"
+            alt="GenBI Beasiswa Award"
+          />
+        </div>
+        <div class="award-content">
+          <span class="badge">GenBI · Bank Indonesia</span>
+          <h3>Penerima Beasiswa Prestasi 2025</h3>
+          <p>
+            Dianugerahi penghargaan dan dukungan beasiswa prestisius untuk mahasiswa berprestasi akademik tinggi
+            serta aktif berkontribusi dalam kepemimpinan dan pengabdian masyarakat melalui komunitas Generasi Baru Indonesia.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     EXPERIENCE & COMMITTEES SECTION
+     ========================================================================== -->
+<section id="experience" class="section-wrapper">
+  <div class="container">
+    <div class="section-head reveal-on-scroll">
+      <p class="section-eyebrow">✦ 04 . PENGALAMAN & AKTIVITAS</p>
+      <h2 class="section-title">Teaching Assistant & Committees<span>.</span></h2>
+      <p class="section-lead">
+        Pengalaman membimbing mahasiswa sebagai Asisten Dosen di UKSW serta keaktifan dalam kepanitiaan fakultas.
+      </p>
+    </div>
+
+    <!-- Timeline Asisten Dosen -->
+    <div class="experience-timeline">
+      {% for experience in experiences %}
+      <div class="timeline-item reveal-on-scroll">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          {% if experience.image_url or loop.index <= 2 %}
+          <div class="timeline-thumb">
+            <img src="{{ experience.image_url or ('https://res.cloudinary.com/brxlfodb/image/upload/v1794218531/portfolio/experience/experience-01.jpg' if loop.index == 1 else 'https://res.cloudinary.com/brxlfodb/image/upload/v1794218533/portfolio/experience/experience-02.jpg') }}" alt="{{ experience.role }}" loading="lazy">
+          </div>
+          {% endif %}
+          <div class="timeline-info">
+            <span class="timeline-period">{{ experience.period }}</span>
+            <h3>{{ experience.role }}</h3>
+            <p>{{ experience.description }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- ======================================================================
+         POLAROID SCATTERED GALLERY (COMMITTEES & CAMPUS MEMORIES)
+         ====================================================================== -->
+    <div class="committees-scroll-wrapper" id="committees-gallery-wrap">
+      <div class="sticky-polaroid-stage">
+        <div class="section-head text-center" style="margin-bottom: 0.85rem;">
+          <p class="section-eyebrow">✦ DOKUMENTASI KEGIATAN & KEPANITIAAN</p>
+          <h3 class="section-title" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem); margin-bottom: 0.35rem;">
+            Campus Memories & Committees<span>.</span>
+          </h3>
+          <p class="section-lead" style="max-width: 580px; margin: 0 auto; font-size: 0.92rem;">
+            Gulir perlahan ke bawah untuk melihat tumpukan foto polaroid menyebar dan berotasi secara dinamis.
+          </p>
+        </div>
+
+        <div class="polaroid-deck-hint">
+          <span class="hint-pulse"></span>
+          <span id="deck-status-text">Gulir ke bawah untuk menyebarkan foto (9 Dokumentasi)</span>
+        </div>
+
+        <div class="polaroid-controls-bar">
+          <button type="button" class="btn-polaroid-toggle" id="btn-toggle-spread">
+            ⚡ Sebar Terbuka
+          </button>
+          <button type="button" class="btn-polaroid-toggle" id="btn-toggle-grid">
+            ⊞ Tampilan Rapi (Grid)
+          </button>
+          <button type="button" class="btn-polaroid-toggle" id="btn-toggle-stack">
+            📦 Tumpuk ke Tengah
+          </button>
+        </div>
+
+        <!-- Polaroid Arena -->
+        <div class="polaroid-arena" id="polaroid-arena">
+          {% for item in gallery_items %}
+          <div class="polaroid-card" data-idx="{{ loop.index0 }}" data-target-x="{{ item.target_x }}" data-target-y="{{ item.target_y }}" data-target-rot="{{ item.target_rot }}">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-img-frame">
+              <img src="{{ item.image_url }}" alt="{{ item.alt_text or item.title }}" loading="lazy" />
+            </div>
+            <div class="polaroid-caption">
+              <div class="polaroid-title">{{ item.title }}</div>
+              <span class="polaroid-sub">{{ item.caption }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CONTACT SECTION (WITH INTERACTIVE FORM & QR CODES)
+     ========================================================================== -->
+<section id="contact" class="section-wrapper">
+  <div class="container">
+    <div class="section-head reveal-on-scroll">
+      <p class="section-eyebrow">✦ 05 . HUBUNGI SAYA</p>
+      <h2 class="section-title">Let's Connect & Collaborate<span>.</span></h2>
+      <p class="section-lead">
+        Ada tawaran magang, proyek kolaborasi, atau sekadar ingin berdiskusi seputar rekayasa perangkat lunak? Kirimkan pesan Anda melalui formulir di bawah ini.
+      </p>
+    </div>
+
+    <div class="contact-section-grid">
+      <!-- Left Column: Direct Info & Social QR Cards -->
+      <div class="contact-left-stack reveal-on-scroll">
+        <div class="contact-info-card">
+          <h3>Kontak Langsung</h3>
+          <p>
+            Saya selalu terbuka untuk berdiskusi mengenai teknologi, peluang kerja sama, maupun program magang.
+          </p>
+
+          <div class="contact-direct-links">
+            <a class="direct-link-row" href="mailto:{{ profile.email if profile and profile.email else 'angelarenata231@gmail.com' }}">
+              <span class="direct-link-icon">✉</span>
+              <span>{{ profile.email if profile and profile.email else 'angelarenata231@gmail.com' }}</span>
+            </a>
+
+            <div class="direct-link-row">
+              <span class="direct-link-icon">⌖</span>
+              <span>Salatiga, Jawa Tengah, Indonesia</span>
+            </div>
+
+            {% if profile and profile.linkedin %}
+            <a class="direct-link-row" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">
+              <span class="direct-link-icon">↗</span>
+              <span>LinkedIn Profil ↗</span>
+            </a>
+            {% endif %}
+
+            {% if profile and profile.github %}
+            <a class="direct-link-row" href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">
+              <span class="direct-link-icon">↗</span>
+              <span>GitHub Repositories ↗</span>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Social QR Codes Panel -->
+        <div class="qr-codes-panel">
+          <h4>
+            <span>📱</span> Pindai QR Code Sosial Media
+          </h4>
+          <div class="qr-cards-row">
+            <div class="qr-card-item">
+              <div class="qr-image-wrap">
+                <img
+                  src="{{ url_for('portfolio.qr_code', platform='linkedin') }}"
+                  alt="LinkedIn QR Code"
+                />
+              </div>
+              <span class="qr-platform-label">LinkedIn</span>
+            </div>
+
+            <div class="qr-card-item">
+              <div class="qr-image-wrap">
+                <img
+                  src="{{ url_for('portfolio.qr_code', platform='instagram') }}"
+                  alt="Instagram QR Code"
+                />
+              </div>
+              <span class="qr-platform-label">Instagram</span>
+            </div>
+
+            <div class="qr-card-item">
+              <div class="qr-image-wrap">
+                <img
+                  src="{{ url_for('portfolio.qr_code', platform='github') }}"
+                  alt="GitHub QR Code"
+                />
+              </div>
+              <span class="qr-platform-label">GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Form -->
+      <div class="contact-form-glass reveal-on-scroll">
+        <h3>Kirim Pesan</h3>
+        <p class="form-subtitle">Formulir terhubung langsung ke kotak masuk saya.</p>
+
+        <form action="{{ url_for('contact.submit_contact') }}" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="contact-name">Nama Lengkap</label>
+            <input
+              class="form-control"
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Contoh: Eka Wahyu"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Alamat Email</label>
+            <input
+              class="form-control"
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="nama@perusahaan.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Subjek / Topik</label>
+            <input
+              class="form-control"
+              type="text"
+              id="contact-subject"
+              name="subject"
+              placeholder="Peluang Magang / Kolaborasi Proyek"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-message">Isi Pesan</label>
+            <textarea
+              class="form-control"
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Tuliskan pesan atau penawaran Anda di sini..."
+              required
+            ></textarea>
+          </div>
+
+          <button class="form-submit-btn" type="submit">
+            <span>Kirim Pesan</span>
+            <span>✈</span>
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 </section>

@@ -27,8 +27,10 @@ class Profile(db.Model):
     phone = db.Column(db.String(50), default="")
     location = db.Column(db.String(120), default="Salatiga, Indonesia")
     bio = db.Column(db.Text, default="")
-    profile_image = db.Column(db.String(255), default="/static/images/profile-portrait.png")
-    hero_image = db.Column(db.String(255), default="/static/images/hero-landing.svg")
+    profile_image = db.Column(db.String(500), default="/static/images/profile-portrait.png")
+    profile_image_public_id = db.Column(db.String(255), nullable=True)
+    hero_image = db.Column(db.String(500), default="/static/images/hero-landing.svg")
+    hero_image_public_id = db.Column(db.String(255), nullable=True)
     cv_url = db.Column(db.String(255), default="#")
     github = db.Column(db.String(255), default="https://github.com/672023033-hub")
     linkedin = db.Column(db.String(255), default="https://www.linkedin.com/in/angela-renata-evlyne-259766344")
@@ -57,7 +59,8 @@ class Project(db.Model):
     summary = db.Column(db.String(220), nullable=False)
     description = db.Column(db.Text, default="")
     stack = db.Column(db.String(200), default="")
-    image = db.Column(db.String(255), default="/static/images/project-bloom.svg")
+    image = db.Column(db.String(500), default="/static/images/project-bloom.svg")
+    image_public_id = db.Column(db.String(255), nullable=True)
     link = db.Column(db.String(255), default="#")
     featured = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -71,6 +74,24 @@ class Experience(db.Model):
     company = db.Column(db.String(120), nullable=False)
     period = db.Column(db.String(80), default="")
     description = db.Column(db.Text, default="")
+    image_url = db.Column(db.String(500), nullable=True)
+    image_public_id = db.Column(db.String(255), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class GalleryItem(db.Model):
+    __tablename__ = "gallery_items"
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(180), nullable=False)
+    caption = db.Column(db.Text, default="")
+    image_url = db.Column(db.String(500), nullable=False)
+    image_public_id = db.Column(db.String(255), nullable=True)
+    alt_text = db.Column(db.String(180), default="")
+    sort_order = db.Column(db.Integer, default=1)
+    target_x = db.Column(db.Float, default=0.0)
+    target_y = db.Column(db.Float, default=0.0)
+    target_rot = db.Column(db.Float, default=0.0)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
@@ -211,5 +232,24 @@ def seed_data():
     for item in experiences:
         if Experience.query.filter_by(role=item["role"]).first() is None:
             db.session.add(Experience(**item))
+
+
+
+    # Seed the original nine Polaroid cards only when the gallery is empty.
+    # Existing administrator edits are never overwritten.
+    if GalleryItem.query.count() == 0:
+        original_gallery = [
+            {'title': 'Panitia LDKM 2026', 'caption': 'Leadership Development · UKSW', 'image_url': '/static/images/organization-01.jpeg', 'alt_text': 'Panitia LDKM 2026', 'sort_order': 1, 'target_x': -0.72, 'target_y': -0.7, 'target_rot': -6.0},
+            {'title': 'Panitia FTI Days 2025', 'caption': 'Dies Natalis FTI UKSW', 'image_url': '/static/images/organization-02.jpeg', 'alt_text': 'Panitia FTI Days 2025', 'sort_order': 2, 'target_x': 0.0, 'target_y': -0.75, 'target_rot': 4.0},
+            {'title': 'Panitia LDKM 2025', 'caption': 'Kaderisasi & Pembinaan Mahasiswa', 'image_url': '/static/images/organization-03.jpeg', 'alt_text': 'Panitia LDKM 2025', 'sort_order': 3, 'target_x': 0.72, 'target_y': -0.7, 'target_rot': -4.0},
+            {'title': 'FIT Competition 2025', 'caption': 'Kompetisi Teknologi Nasional', 'image_url': '/static/images/organization-04.jpeg', 'alt_text': 'Panitia FIT Competition 2025', 'sort_order': 4, 'target_x': -0.74, 'target_y': 0.0, 'target_rot': 7.0},
+            {'title': 'Pengenalan Kampus UKSW', 'caption': 'Orientasi Mahasiswa Baru UKSW', 'image_url': '/static/images/organization-05.jpg', 'alt_text': 'Pengenalan Kampus UKSW', 'sort_order': 5, 'target_x': 0.0, 'target_y': 0.0, 'target_rot': -3.0},
+            {'title': 'Malam Puncak FTI Days', 'caption': 'Celebration & Night Event', 'image_url': '/static/images/organization-06.jpg', 'alt_text': 'Malam Puncak FTI Days 2025', 'sort_order': 6, 'target_x': 0.74, 'target_y': 0.0, 'target_rot': 5.0},
+            {'title': 'Divisi Acara Seminar FTI', 'caption': 'Seminar & Workshop FTI UKSW', 'image_url': '/static/images/organization-07.jpg', 'alt_text': 'Divisi Acara Seminar FTI', 'sort_order': 7, 'target_x': -0.72, 'target_y': 0.7, 'target_rot': -5.0},
+            {'title': 'Team Panitia LDKM UKSW', 'caption': 'Auditorium Universitas', 'image_url': '/static/images/organization-08.jpg', 'alt_text': 'Team Panitia LDKM UKSW', 'sort_order': 8, 'target_x': 0.0, 'target_y': 0.75, 'target_rot': 4.0},
+            {'title': 'Praktikum Asisten Dosen', 'caption': 'Pengantar Teknologi Informasi', 'image_url': '/static/images/organization-09.jpg', 'alt_text': 'Asisten Dosen & Diskusi Kelas', 'sort_order': 9, 'target_x': 0.72, 'target_y': 0.7, 'target_rot': -6.0},
+        ]
+        for item in original_gallery:
+            db.session.add(GalleryItem(**item))
 
     db.session.commit()

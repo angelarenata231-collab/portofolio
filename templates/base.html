@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Angela portfolio showcase" />
+    <meta
+      name="description"
+      content="Portofolio Resmi Angela Renata Evlyne — Mahasiswa Teknik Informatika UKSW, aspiring Software Engineer, perancang sistem backend & aplikasi mobile."
+    />
+    <meta name="theme-color" content="#030712" />
 
-    <title>{% block title %}Angela Portfolio{% endblock %}</title>
+    <title>{% block title %}Angela Renata Evlyne | Portfolio{% endblock %}</title>
 
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}"
@@ -14,108 +27,184 @@
   </head>
 
   <body>
-    <div class="page-glow"></div>
+    <!-- Ambient Background Glows & Grid Mesh -->
+    <div class="page-bg-mesh" aria-hidden="true">
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+      <div class="glow-orb glow-orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
 
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a href="{{ url_for('portfolio.home') }}" class="brand">
-          <span class="brand-mark" aria-label="Angela logo">
-            <svg
-              viewBox="0 0 24 24"
-              width="23"
-              height="23"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M5 19L12 4L19 19"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M8 13H16"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-            </svg>
-          </span>
-          <span>Angela</span>
+    <!-- Floating Island Navbar with Animated Mascot -->
+    <header class="floating-navbar-container">
+      <nav class="floating-navbar" aria-label="Navigasi Utama">
+        <a href="#home" class="nav-brand" aria-label="Angela Home">
+          <span class="nav-brand-logo">A</span>
+          <span class="nav-brand-name">ANGELA<span>.</span></span>
         </a>
 
-        <!-- MAIN NAVIGATION -->
-        <nav class="nav-links" aria-label="Main navigation">
-          <a class="nav-link" href="{{ url_for('portfolio.home') }}#about">
-            About
-          </a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a class="nav-btn active" href="#home">
+              Home
+              <div class="nav-mascot" aria-hidden="true">
+                <div class="mascot-head">
+                  <span class="mascot-eye left"></span>
+                  <span class="mascot-eye right"></span>
+                  <span class="mascot-cheek left"></span>
+                  <span class="mascot-cheek right"></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-btn" href="#about">
+              About
+              <div class="nav-mascot" aria-hidden="true">
+                <div class="mascot-head">
+                  <span class="mascot-eye left"></span>
+                  <span class="mascot-eye right"></span>
+                  <span class="mascot-cheek left"></span>
+                  <span class="mascot-cheek right"></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-btn" href="#skills">
+              Skills
+              <div class="nav-mascot" aria-hidden="true">
+                <div class="mascot-head">
+                  <span class="mascot-eye left"></span>
+                  <span class="mascot-eye right"></span>
+                  <span class="mascot-cheek left"></span>
+                  <span class="mascot-cheek right"></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-btn" href="#portfolio">
+              Portofolio
+              <div class="nav-mascot" aria-hidden="true">
+                <div class="mascot-head">
+                  <span class="mascot-eye left"></span>
+                  <span class="mascot-eye right"></span>
+                  <span class="mascot-cheek left"></span>
+                  <span class="mascot-cheek right"></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-btn" href="#experience">
+              Experience
+              <div class="nav-mascot" aria-hidden="true">
+                <div class="mascot-head">
+                  <span class="mascot-eye left"></span>
+                  <span class="mascot-eye right"></span>
+                  <span class="mascot-cheek left"></span>
+                  <span class="mascot-cheek right"></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-btn" href="#contact">
+              Contact
+              <div class="nav-mascot" aria-hidden="true">
+                <div class="mascot-head">
+                  <span class="mascot-eye left"></span>
+                  <span class="mascot-eye right"></span>
+                  <span class="mascot-cheek left"></span>
+                  <span class="mascot-cheek right"></span>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
 
-          <a class="nav-link" href="{{ url_for('portfolio.home') }}#skills">
-            Skills
-          </a>
+        <a
+          class="nav-cta"
+          href="{{ url_for('static', filename='files/CV_Angela_Renata_Evlyne.pdf') }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lihat CV <span>↗</span>
+        </a>
 
-          <a href="#projects" class="nav-link"> PROJECT </a>
-
-          <a class="nav-link" href="{{ url_for('portfolio.home') }}#experience">
-            Experience
-          </a>
-
-          <a
-            class="nav-link"
-            href="{{ url_for('portfolio.home') }}#organizations"
-          >
-            Organizations
-          </a>
-          <!-- PROJECTS DIGANTI AWARDS -->
-          <a href="#awards" class="nav-link"> AWARDS </a>
-
-          <!-- PROJECTS DIGANTI CERTIFICATES -->
-          <a href="#certificates" class="nav-link"> CERTIFICATES </a>
-
-          <a class="nav-link" href="{{ url_for('portfolio.home') }}#contact">
-            Contact
-          </a>
-        </nav>
-      </div>
+        <button
+          class="mobile-toggle"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
     </header>
 
-    {% with messages = get_flashed_messages(with_categories=true) %} {% if
-    messages %}
-    <div class="container">
-      <div class="flash-list">
-        {% for category, message in messages %}
-        <div class="flash flash-{{ category }}">{{ message }}</div>
-        {% endfor %}
+    <!-- Flash Notification Toasts -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash-toast flash-{{ category }}">
+              <span>{% if category == 'success' %}✓{% else %}!{% endif %}</span>
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Modal / Lightbox -->
+    <div id="global-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-window">
+        <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Tutup modal">×</button>
+        <h3 id="modal-title" style="color: #ffffff; font-size: 1.35rem; font-weight: 700; margin-bottom: 1.25rem;">Modal Title</h3>
+        <div id="modal-body">Modal Content</div>
       </div>
     </div>
-    {% endif %} {% endwith %}
 
-    <main>{% block content %}{% endblock %}</main>
+    <!-- Back to top floating button -->
+    <button class="back-to-top" type="button" aria-label="Kembali ke atas">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
 
+    <!-- Site Footer -->
     <footer class="site-footer">
-      <div class="container footer-wrap">
-        <p>© <span id="year"></span> Angela Portfolio</p>
+      <div class="container footer-content">
+        <p class="footer-copy">
+          © <span id="year"></span> <strong>Angela Renata Evlyne</strong>. Portofolio Pribadi.
+        </p>
 
-        <div class="footer-links">
+        <div class="footer-socials">
+          {% if profile and profile.linkedin %}
+            <a class="footer-social-link" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          {% endif %}
           {% if profile and profile.github %}
-          <a href="{{ profile.github }}" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          {% endif %} {% if profile and profile.linkedin %}
-          <a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          {% endif %} {% if profile and profile.instagram %}
-          <a href="{{ profile.instagram }}" target="_blank" rel="noreferrer">
-            Instagram
-          </a>
+            <a class="footer-social-link" href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {% endif %}
+          {% if profile and profile.instagram %}
+            <a class="footer-social-link" href="{{ profile.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
           {% endif %}
         </div>
       </div>
     </footer>
 
+    <!-- Scripts -->
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
   </body>
 </html>

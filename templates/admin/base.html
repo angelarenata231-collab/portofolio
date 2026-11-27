@@ -1,44 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}Admin Dashboard{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  </head>
-  <body class="admin-body">
-    <div class="admin-shell">
-      <aside class="admin-sidebar">
-        <div class="brand brand-admin">
-          <span class="brand-mark">A</span>
-          <span>Angela</span>
-        </div>
-
-        <nav class="admin-menu">
-          <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
-          <a href="{{ url_for('admin.profile') }}">Profile</a>
-          <a href="{{ url_for('admin.skills') }}">Skills</a>
-          <a href="{{ url_for('admin.projects') }}">Certified</a>
-          <a href="{{ url_for('admin.experiences') }}">Experiences</a>
-          <a href="{{ url_for('admin.certificates') }}">Certificates</a>
-          <a href="{{ url_for('admin.contacts') }}">Messages</a>
-          <a href="{{ url_for('auth.logout') }}">Logout</a>
-        </nav>
-      </aside>
-
-      <main class="admin-main">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            <div class="flash-list admin-flash-list">
-              {% for category, message in messages %}
-                <div class="flash flash-{{ category }}">{{ message }}</div>
-              {% endfor %}
-            </div>
-          {% endif %}
-        {% endwith %}
-
-        {% block content %}{% endblock %}
-      </main>
-    </div>
-  </body>
-</html>
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Angela Admin{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/admin.css') }}">
+</head><body class="admin-body"><div class="admin-app">
+<aside class="admin-sidebar" id="adminSidebar"><a class="admin-brand" href="{{ url_for('admin.dashboard') }}"><span class="brand-symbol">A</span><span><b>ANGELA</b><small>PORTFOLIO STUDIO</small></span></a>
+<div class="sidebar-caption">MENU UTAMA</div><nav class="admin-nav">
+<a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint=='admin.dashboard' %}active{% endif %}">⌂ <span>Home</span></a>
+<a href="{{ url_for('admin.profile') }}" class="{% if request.endpoint=='admin.profile' %}active{% endif %}">◉ <span>About</span></a>
+<a href="{{ url_for('admin.skills') }}" class="{% if request.endpoint=='admin.skills' %}active{% endif %}">⌘ <span>Skill</span></a>
+<a href="{{ url_for('admin.projects') }}" class="{% if request.endpoint=='admin.projects' %}active{% endif %}">▣ <span>Project</span></a>
+<a href="{{ url_for('admin.experiences') }}" class="{% if request.endpoint=='admin.experiences' %}active{% endif %}">▤ <span>Experience</span></a>
+<a href="{{ url_for('admin.contacts') }}" class="{% if request.endpoint in ['admin.contacts','admin.mark_message_read','admin.delete_message'] %}active{% endif %}">✉ <span>Contact</span></a>
+</nav><div class="sidebar-bottom"><span class="online-dot"></span> Admin workspace <form method="post" action="{{ url_for('auth.logout') }}"><button class="logout-link" type="submit">↗ Sign out</button></form></div></aside>
+<main class="admin-main"><header class="admin-topbar"><button class="mobile-menu" type="button" onclick="document.getElementById('adminSidebar').classList.toggle('open')">☰</button><div><span class="breadcrumb">WORKSPACE /</span> <b>{% block page_name %}Dashboard{% endblock %}</b></div><div class="topbar-right"><a href="{{ url_for('portfolio.home') }}" target="_blank" rel="noopener">View live site ↗</a><span class="avatar-mini">A</span></div></header>
+<div class="admin-content">{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="admin-flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</div>
+<footer class="admin-footer">Angela Portfolio Admin <span>•</span> Manage your digital presence</footer></main></div><script src="{{ url_for('static',filename='js/admin.js') }}"></script></body></html>

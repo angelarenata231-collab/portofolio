@@ -1,50 +1,27 @@
-# Angela Portfolio App
+# Angela Renata Evlyne — Portfolio
 
-A modern Flask portfolio website for a UI/UX designer and frontend developer, with a public landing page and a protected admin dashboard for managing content.
+Portofolio berbasis Flask dengan tampilan dark modern yang responsif dan interaktif.
 
-## Features
-- Modern responsive landing page
-- Skill, project, experience, and certification sections
-- Contact form with email fallback mock
-- Admin dashboard with login
-- SQLite database for local development
+## Pembaruan tampilan
+- Hero section bergaya editorial dengan identitas dan ajakan eksplorasi.
+- Navigasi mengambang dan menu mobile.
+- Bagian About, Skills, Experience, dan Organizations.
+- Tab interaktif Projects, Certificates, dan Awards.
+- Animasi reveal saat scroll, hover cards, dan penanda navigasi aktif.
+- Bagian Contact dengan tautan sosial dan QR code.
 
-## Run locally
+## Menjalankan secara lokal (Windows / PowerShell)
+1. Buka folder project di VS Code.
+2. Aktifkan virtual environment yang sudah kamu gunakan. Jika belum ada, buat dengan `py -m venv .venv`.
+3. Jalankan `python -m pip install -r requirements.txt`.
+4. Salin `.env.example` menjadi `.env`, lalu isi kredensial layanan milikmu. Jangan membagikan file `.env`.
+5. Jalankan `python app.py`.
+6. Buka `http://127.0.0.1:5000`.
 
-```bash
-cd c:\Users\ASUS\ANGELA-PORTFOLIO
-.\.venv\Scripts\python.exe app.py
-```
+## Konfigurasi layanan
+- TiDB: atur `DATABASE_URL` sesuai connection string TiDB Cloud.
+- Cloudinary: isi `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, dan `CLOUDINARY_API_SECRET`.
+- Resend: isi `RESEND_API_KEY` jika fitur email digunakan.
+- Flask: ganti `SECRET_KEY` dengan nilai acak yang kuat untuk deployment.
 
-Open: http://127.0.0.1:5000
-
-## Admin login
-- Username: admin
-- Password: admin123
-
-## Environment
-Copy `.env.example` to `.env` and update values as needed.
-
-## Menggunakan TiDB Cloud
-
-Project ini tetap menggunakan Flask-SQLAlchemy. Untuk menghubungkan database ke
-TiDB Cloud Starter/Essential:
-
-1. Buat cluster TiDB Cloud dan database (misalnya `angela_portfolio`).
-2. Buka **Connect** pada cluster, pilih koneksi **Public** dan **General**, lalu
-   salin connection details. Buat/generate password bila diminta.
-3. Salin `.env.example` menjadi `.env` dan isi `DATABASE_URL` dengan format:
-
-   `mysql+pymysql://USERNAME:PASSWORD@HOST:4000/DATABASE?ssl_verify_cert=true&ssl_verify_identity=true`
-
-   Ganti semua placeholder dengan detail dari TiDB Cloud. Jika username/password
-   mengandung karakter khusus, URL-encode nilainya. Jangan commit atau membagikan
-   `.env`.
-4. Install dependency: `pip install -r requirements.txt`.
-5. Cadangkan `portfolio.db`, lalu jalankan `python migrate_sqlite_to_tidb.py` untuk
-   menyalin seluruh tabel dan data SQLite ke TiDB. Script ini mengganti isi tabel
-   target dengan isi SQLite, jadi jalankan pada database TiDB baru/kosong.
-6. Jalankan aplikasi dan verifikasi halaman publik serta dashboard admin.
-
-Aplikasi menggunakan `pool_pre_ping` dan `pool_recycle=300` untuk membantu
-menangani koneksi TiDB Cloud Starter yang dapat terputus setelah idle.
+File `.env`, virtual environment, folder `.git`, dan file backup database tidak disertakan dalam paket ini. Database lokal `portfolio.db` disertakan agar bisa langsung dicoba secara lokal.
